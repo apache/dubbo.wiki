@@ -189,7 +189,7 @@ public class BarAction {
 <bean id="barService" class="com.foo.BarServiceImpl" />
 ```
 
-#### [API配置](#api)
+#### API配置
 
 > API使用范围
 
