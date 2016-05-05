@@ -1,8 +1,8 @@
 [**HOME**](Home) > **用户指南**
 
 - [入门] (user-guide-intro)
-- [快速启动] (quick-start)
-- [依赖] ()
+- [快速启动] (user-guide-quick-start)
+- [依赖] (user-guide-dependency)
 - [成熟度]()
 - [配置] (user-guide-configuration)
 - [示例] ()
