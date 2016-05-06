@@ -5,7 +5,7 @@
 - [依赖] (user-guide-dependency)
 - [成熟度](user-guide-maturity)
 - [配置] (user-guide-configuration)
-- [示例] ()
+- [示例] (user-guide-sample)
 - [API参考手册] ()
 - [配置参考手册] ()
 - [协议参考手册] ()
