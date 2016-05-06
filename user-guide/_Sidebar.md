@@ -9,7 +9,7 @@
 - [API参考手册] ()
 - [配置参考手册] ()
 - [协议参考手册] (user-guide-protocol-ref)
-- [注册中心参考手册] ()
+- [注册中心参考手册] (user-guide-registry-ref)
 - [Telnet命令参考手册] ()
 - [Maven插件参考手册] ()
 - [服务化最佳实践] ()
