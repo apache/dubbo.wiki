@@ -14,7 +14,7 @@
 - [Maven插件参考手册] (user-guide-maven-plugin-ref)
 - [服务化最佳实践] (user-guide-best-practice)
 - [推荐用法] (user-guide-recommendation)
-- [容量规划] ()
+- [容量规划] (user-guide-capacity-plan)
 - [基准测试工具包] ()
 - [性能测试报告] ()
 - [[测试覆盖率报告]]
