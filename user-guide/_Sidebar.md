@@ -15,6 +15,6 @@
 - [服务化最佳实践] (user-guide-best-practice)
 - [推荐用法] (user-guide-recommendation)
 - [容量规划] (user-guide-capacity-plan)
-- [基准测试工具包] ()
+- [基准测试工具包] (user-guide-benchmark-toolkit)
 - [性能测试报告] ()
 - [[测试覆盖率报告]]
