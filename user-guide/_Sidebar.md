@@ -16,5 +16,5 @@
 - [推荐用法] (user-guide-recommendation)
 - [容量规划] (user-guide-capacity-plan)
 - [基准测试工具包] (user-guide-benchmark-toolkit)
-- [性能测试报告] ()
-- [[测试覆盖率报告]]
+- [性能测试报告] (user-guide-benchmark-report)
+- [测试覆盖率报告] (user-guide-test-coverage-report)
