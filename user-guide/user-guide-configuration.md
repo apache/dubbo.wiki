@@ -2,11 +2,11 @@
 
 ### 配置
 
-#### XML 配置
+#### XML配置
 
-> * 配置项说明: 详细配置项，请参见：[配置参考手册]()
-> * API使用说明: 如果不想使用Spring配置，而希望通过API的方式进行调用，请参见：[API配置]()
-> * 配置使用说明: 想知道如何使用配置，请参见：[快速启动]()
+> * 配置项说明: 详细配置项，请参见：[配置参考手册](user-guide-configuration-ref)
+> * API使用说明: 如果不想使用Spring配置，而希望通过API的方式进行调用，请参见：[API配置](user-guide-configuration#api配置)
+> * 配置使用说明: 想知道如何使用配置，请参见：[快速启动](user-guide-quick-start)
 
 示例：
 
@@ -193,12 +193,12 @@ public class BarAction {
 
 > API使用范围
 
-> API仅用于OpenAPI, ESB, Test, Mock等系统集成，普通服务提供方或消费方，请采用配置方式使用Dubbo，请参见：[Xml配置]()
+> API仅用于OpenAPI, ESB, Test, Mock等系统集成，普通服务提供方或消费方，请采用配置方式使用Dubbo，请参见：[XML配置](user-guide-configuration#xml配置)
 
 -
 
 > API属性含义参考
-> API属性与配置项一对一，各属性含义，请参见：[配置参考手册]()，
+> API属性与配置项一对一，各属性含义，请参见：[配置参考手册](user-guide-configuration-ref)，
 比如：`ApplicationConfig.setName("xxx")` 对应 `<dubbo:application name="xxx" />`
 
 ##### (1) 服务提供者：
