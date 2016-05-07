@@ -10,7 +10,7 @@
 - [配置参考手册] (user-guide-configuration-ref)
 - [协议参考手册] (user-guide-protocol-ref)
 - [注册中心参考手册] (user-guide-registry-ref)
-- [Telnet命令参考手册] ()
+- [Telnet命令参考手册] (user-guide-telnet-cmd-ref)
 - [Maven插件参考手册] (user-guide-maven-plugin-ref)
 - [服务化最佳实践] (user-guide-best-practice)
 - [推荐用法] (user-guide-recommendation)
