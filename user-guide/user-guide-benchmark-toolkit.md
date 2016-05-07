@@ -13,12 +13,13 @@
     * 实现父类的构造函数
     * 实现invoke方法，通过serviceFactory创建本地接口代理，并实现自己的业务逻辑，如下
 
-        ```java
+    ```java
         public Object invoke(ServiceFactory serviceFactory) {
             DemoService demoService = (DemoService) serviceFactory.get(DemoService.class);
             return demoService.sendRequest("hello");
         }
 ```
+
 
 * 将自己的benchmark工程打成jar包,如demo.benchmark.jar
 * 将demo.benchmark.jar 和服务的api包放到dubbo.benchmark/lib目录下
