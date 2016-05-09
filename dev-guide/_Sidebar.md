@@ -1,7 +1,7 @@
 [**HOME**](Home) > **用户指南**
 
 - [参与] (dev-guide-involve)
-- [版本管理] ()
+- [版本管理] (dev-guide-release-management)
 - [源码构建] ()
 - [框架设计] ()
 - [扩展点加载] ()
