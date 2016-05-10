@@ -2,7 +2,7 @@
 
 - [参与] (dev-guide-involve)
 - [版本管理] (dev-guide-release-management)
-- [源码构建] ()
+- [源码构建] (dev-guide-build)
 - [框架设计] ()
 - [扩展点加载] ()
 - [实现细节] ()
