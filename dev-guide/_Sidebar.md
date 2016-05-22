@@ -3,7 +3,7 @@
 - [参与] (dev-guide-involve)
 - [版本管理] (dev-guide-release-management)
 - [源码构建] (dev-guide-build)
-- [框架设计] ()
+- [框架设计] (dev-guide-framework-design)
 - [扩展点加载] ()
 - [实现细节] ()
 - [SPI参考手册] ()
