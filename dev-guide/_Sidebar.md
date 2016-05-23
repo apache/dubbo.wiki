@@ -5,7 +5,7 @@
 - [源码构建] (dev-guide-build)
 - [框架设计] (dev-guide-framework-design)
 - [扩展点加载] (dev-guide-extensions-discovery)
-- [实现细节] ()
+- [实现细节] (dev-guide-implementation-details)
 - [SPI参考手册] ()
 - [技术兼容性测试] ()
 - [公共契约] ()
