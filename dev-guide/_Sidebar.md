@@ -7,7 +7,7 @@
 - [扩展点加载] (dev-guide-extensions-discovery)
 - [实现细节] (dev-guide-implementation-details)
 - [SPI参考手册] (dev-guide-spi-reference-manual)
-- [技术兼容性测试] ()
+- [技术兼容性测试] (dev-guide-tck)
 - [公共契约] ()
 - [坏味道] ()
 - [编码约定] ()
