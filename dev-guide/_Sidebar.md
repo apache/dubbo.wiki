@@ -8,7 +8,7 @@
 - [实现细节] (dev-guide-implementation-details)
 - [SPI参考手册] (dev-guide-spi-reference-manual)
 - [技术兼容性测试] (dev-guide-tck)
-- [公共契约] ()
+- [公共契约] (dev-guide-common-contract)
 - [坏味道] ()
 - [编码约定] ()
 - [检查列表] ()
