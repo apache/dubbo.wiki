@@ -10,6 +10,6 @@
 - [技术兼容性测试] (dev-guide-tck)
 - [公共契约] (dev-guide-common-contract)
 - [坏味道] (dev-guide-code-smell)
-- [编码约定] ()
+- [编码约定] (dev-guide-code-convension)
 - [检查列表] ()
 - [设计原则] ()
