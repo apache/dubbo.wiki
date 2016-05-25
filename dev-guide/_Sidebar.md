@@ -12,4 +12,4 @@
 - [坏味道] (dev-guide-code-smell)
 - [编码约定] (dev-guide-code-convension)
 - [检查列表] (dev-guide-checklist)
-- [设计原则] ()
+- [设计原则] (dev-guide-design-principal)
