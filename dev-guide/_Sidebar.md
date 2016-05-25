@@ -11,5 +11,5 @@
 - [公共契约] (dev-guide-common-contract)
 - [坏味道] (dev-guide-code-smell)
 - [编码约定] (dev-guide-code-convension)
-- [检查列表] ()
+- [检查列表] (dev-guide-checklist)
 - [设计原则] ()
