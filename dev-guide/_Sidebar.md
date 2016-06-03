@@ -1,4 +1,4 @@
-[**HOME**](Home) > **用户指南**
+[**HOME**](Home) > **开发者指南**
 
 - [参与] (dev-guide-involve)
 - [版本管理] (dev-guide-release-management)
