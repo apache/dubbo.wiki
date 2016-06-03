@@ -467,7 +467,7 @@ echo status | nc -i 1 127.0.0.1 7070
 http://127.0.0.1:8080
 ```
 
-[[/user-guide/images/dubbo-monitor-simple.jpg]]
+[[/admin-guide/images/dubbo-monitor-simple.jpg]]
 
 #### 管理控制台安装
 
