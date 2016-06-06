@@ -2,35 +2,6 @@
 
 ### 常见问题解答
 
-* [1. 如果服务注册不上怎么办？](#1. 如果服务注册不上怎么办？)
-* [2. 出现RpcException: No provider available for remote service异常怎么办？](#2. 出现RpcException: No provider available for remote service异常怎么办？)
-* [3. 出现调用超时com.alibaba.dubbo.remoting.TimeoutException异常怎么办？](#3. 出现调用超时com.alibaba.dubbo.remoting.TimeoutException异常怎么办？)
-* [4. 出现hessian序列化失败com.caucho.hessian.client.HessianRuntimeException怎么办？< /h3>](#4. 出现hessian序列化失败com.caucho.hessian.client.HessianRuntimeException怎么办？< /h3>)
-* [5. 出现Configuration problem: Unable to locate Spring NamespaceHandler for XML schema namespace [http://repo.alibaba-inc.com/schema/dubbo]怎么办？](#5. 出现Configuration problem: Unable to locate Spring NamespaceHandler for XML schema namespace [http://repo.alibaba-inc.com/schema/dubbo]怎么办？)
-* [6. 出现"消息发送失败"异常怎么办？](#6. 出现"消息发送失败"异常怎么办？)
-* [7. 出现org.xml.sax.SAXParseException: cvc-elt.1: Cannot find the declaration of element 'beans'异常怎么办？](#7. 出现org.xml.sax.SAXParseException: cvc-elt.1: Cannot find the declaration of element 'beans'异常怎么办？)
-* [8. 项目依赖的三方库与Dubbo所依赖的版本冲突怎么办。](#8. 项目依赖的三方库与Dubbo所依赖的版本冲突怎么办。)
-* [9. 出现java.util.concurrent.RejectedExecutionException或者Thread pool exhausted怎么办？](#9. 出现java.util.concurrent.RejectedExecutionException或者Thread pool exhausted怎么办？)
-* [10. 出现com.alibaba.dubbo.registry.internal.rpc.exception.RpcLocalExceptionIoTargetIsNotConnected怎么办？< /h3>](#10. 出现com.alibaba.dubbo.registry.internal.rpc.exception.RpcLocalExceptionIoTargetIsNotConnected怎么办？< /h3>)
-* [11. 出现Remote server returns error: [6], Got invocation exception怎么办？< /h3>](#11. 出现Remote server returns error: [6], Got invocation exception怎么办？< /h3>)
-* [12. 出现Error closing connection/tbr-client java.lang.NullPointerException怎么办？](#12. 出现Error closing connection/tbr-client java.lang.NullPointerException怎么办？)
-* [13. 出现org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'xxxService': Initialization of bean failed; nested exception is java.lang.IllegalArgumentException: Method must not be null怎么办？](#13. 出现org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'xxxService': Initialization of bean failed; nested exception is java.lang.IllegalArgumentException: Method must not be null怎么办？)
-* [14. 出现Error setting property values; nested exception is org.springframework.beans.NotWritablePropertyException: Invalid property 'applicationName' of bean class [com.alibaba.dubbo.registry.internal.DefaultRegistryService]: Bean property 'applicationName' is not writable or has an invalid setter method.怎么办？](#14. 出现Error setting property values; nested exception is org.springframework.beans.NotWritablePropertyException: Invalid property 'applicationName' of bean class [com.alibaba.dubbo.registry.internal.DefaultRegistryService]: Bean property 'applicationName' is not writable or has an invalid setter method.怎么办？)
-* [15. 服务提供者没挂，但在注册中心里看不到怎么办？](#15. 服务提供者没挂，但在注册中心里看不到怎么办？)
-* [16. 出现ERROR monitor.StatLog -拒绝连接 java.net.ConnectException:拒绝连接 com.alibaba.dubbo.monitor.StatLog.sendStatData怎么办？](#16. 出现ERROR monitor.StatLog -拒绝连接 java.net.ConnectException:拒绝连接 com.alibaba.dubbo.monitor.StatLog.sendStatData怎么办？)
-* [17. 服务地址出现127.0.0.1怎么办？](#17. 服务地址出现127.0.0.1怎么办？)
-* [18. 通过netstat -anp看到连接的注册中心和配置的不一样怎么办？](#18. 通过netstat -anp看到连接的注册中心和配置的不一样怎么办？)
-* [19. 客户端的异常信息里的errorcode是什么意思?](#19. 客户端的异常信息里的errorcode是什么意思?)
-* [20. 出现expected string at 0×33 java.lang.String 怎么办？](#20. 出现expected string at 0×33 java.lang.String 怎么办？)
-* [23. 获取版本号出现java.lang.NullPointerException怎么办？](#23. 获取版本号出现java.lang.NullPointerException怎么办？)
-* [24. 以及配置中如何使用占位符？](#24. 以及配置中如何使用占位符？)
-* [25. 使用多个进程启动服务，端口冲突怎么办？](#25. 使用多个进程启动服务，端口冲突怎么办？)
-* [26. 如何加载Spring？](#26. 如何加载Spring？)
-* [27. 出现org.xml.sax.SAXParseException: cvc-complex-type.2.4.c: The matching wildcard is strict, but no declaration can be found for element怎么办？](#27. 出现org.xml.sax.SAXParseException: cvc-complex-type.2.4.c: The matching wildcard is strict, but no declaration can be found for element怎么办？)
-* [28. 出现Could not deserialize parameter instance, error is: readObject: unexpected end of file怎么办？](#28. 出现Could not deserialize parameter instance, error is: readObject: unexpected end of file怎么办？)
-* [29. 出现java.net.SocketException: Invalid argument: sun.nio.ch.Net.setIntOption怎么办？](#29. 出现java.net.SocketException: Invalid argument: sun.nio.ch.Net.setIntOption怎么办？)
-
-
 #### 1. 如果服务注册不上怎么办？
 
 0. 检查dubbo的jar包有没有在classpath中，以及有没有重复的jar包
