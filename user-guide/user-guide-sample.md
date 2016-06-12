@@ -2038,13 +2038,13 @@ dubbo.application.logger=log4j
 
 服务容器的加载内容可以扩展，内置了spring, jetty, log4j等加载，可通过Container扩展点进行扩展，参见：[Container]()
 
-**Spring Container**
+##### Spring Container
 
 * 自动加载 META-INF/spring 目录下的所有 Spring 配置。
 * 配置：(配在java命令-D参数或者dubbo.properties中)
 dubbo.spring.config=classpath*:META-INF/spring/*.xml ----配置spring配置加载位置
 
-**Jetty Container**
+##### Jetty Container
 
 * 启动一个内嵌Jetty，用于汇报状态。
 * 配置：(配在java命令-D参数或者dubbo.properties中)
@@ -2052,7 +2052,7 @@ dubbo.spring.config=classpath*:META-INF/spring/*.xml ----配置spring配置加�
     * dubbo.jetty.directory=/foo/bar ----配置可通过jetty直接访问的目录，用于存放静态文件
     * dubbo.jetty.page=log,status,system ----配置显示的页面，缺省加载所有页面
     
-**Log4j Container**
+##### Log4j Container
 
 * 自动配置log4j的配置，在多进程启动时，自动给日志文件按进程分目录。
 * 配置：(配在java命令-D参数或者dubbo.properties中)
@@ -2060,7 +2060,7 @@ dubbo.spring.config=classpath*:META-INF/spring/*.xml ----配置spring配置加�
     * dubbo.log4j.level=WARN ----配置日志级别
     * dubbo.log4j.subdirectory=20880 ----配置日志子目录，用于多进程启动，避免冲突
 
-**容器启动**
+##### 容器启动
 
 如：(缺省只加载spring)
 
