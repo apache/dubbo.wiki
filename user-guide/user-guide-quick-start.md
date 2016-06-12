@@ -8,7 +8,7 @@ Dubbo采用全Spring配置方式，透明化接入应用，对应用没有任何
 
 #### 服务提供者
 
-> 完整安装步骤，请参见：[示例提供者安装](/admin-guide-install-manual#示例提供者安装)
+> 完整安装步骤，请参见：[示例提供者安装](admin-guide-install-manual#示例提供者安装)
 
 ##### 定义服务接口
 
@@ -93,7 +93,7 @@ public class Provider {
 
 #### 服务消费者
 
-> 完整安装步骤，请参见：[示例消费者安装](/admin-guide-install-manual#示例消费者安装)
+> 完整安装步骤，请参见：[示例消费者安装](admin-guide-install-manual#示例消费者安装)
 
 ##### 通过Spring配置引用远程服务
 
