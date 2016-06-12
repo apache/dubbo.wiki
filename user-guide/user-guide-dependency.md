@@ -2,15 +2,15 @@
 
 ### 依赖
 
-> Dubbo采用全Spring配置方式，透明化接入应用，对应用没有任何API侵入，只需用Spring加载Dubbo的配置即可，Dubbo基于Spring的Schema扩展进行加载。
+Dubbo 采用全 Spring 配置方式，透明化接入应用，对应用没有任何 API 侵入，只需用 Spring 加载 Dubbo 的配置即可，Dubbo 基于 Spring 的 Schema 扩展进行加载。
 
-> 如果不想使用Spring配置，而希望通过API的方式进行调用（不推荐），请参见：[API配置](configuration#api-config)
+如果不想使用 Spring 配置，而希望通过 API 的方式进行调用（不推荐），请参见：[API配置](configuration#api-config)
 
 #### 必需依赖
 
 * JDK1.5+
 
-	> 理论上Dubbo可以只依赖JDK，不依赖于任何三方库运行，只需配置使用JDK相关实现策略。
+    理论上Dubbo可以只依赖JDK，不依赖于任何三方库运行，只需配置使用JDK相关实现策略。
 
 #### 缺省依赖
 
@@ -60,7 +60,7 @@
 * cxf: 2.6.1
 * thrift: 0.8.0
 
-JEE:
+JavaEE:
 
 * servlet: 2.5
 * bsf: 3.1
