@@ -1,6 +1,6 @@
 [**HOME**](Home) > **用户指南**
 
-### 入门
+ ## 入门
 
 #### 背景
 
@@ -110,7 +110,7 @@ http://code.alibabatech.com/blog/experience_1402/service-governance-process.html
 
 ##### 本地服务：(Spring配置)
 
-> local.xml
+**local.xml**:
 
 ```xml
 <bean id=“xxxService” class=“com.xxx.XxxServiceImpl” />
@@ -128,7 +128,7 @@ http://code.alibabatech.com/blog/experience_1402/service-governance-process.html
 * 并在提供方增加暴露服务配置 `<dubbo:service>`，在消费方增加引用服务配置`<dubbo:reference>`。
 如下：
 
-> remote-provider.xml
+**remote-provider.xml**:
 
 ```xml
 <bean id=“xxxService” class=“com.xxx.XxxServiceImpl” /> <!-- 和本地服务一样实现远程服务 -->
@@ -136,7 +136,7 @@ http://code.alibabatech.com/blog/experience_1402/service-governance-process.html
 <dubbo:service interface=“com.xxx.XxxService” ref=“xxxService” /> <!-- 增加暴露远程服务配置 -->
 ```
 
-> remote-consumer.xml
+**remote-consumer.xml**:
 
 ```xml
 <dubbo:reference id=“xxxService” interface=“com.xxx.XxxService” /> <!-- 增加引用远程服务配置 -->
