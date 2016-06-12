@@ -4,13 +4,13 @@
 
 #### XML配置
 
-> * 配置项说明: 详细配置项，请参见：[配置参考手册](user-guide-configuration-ref)
-> * API使用说明: 如果不想使用Spring配置，而希望通过API的方式进行调用，请参见：[API配置](user-guide-configuration#api配置)
-> * 配置使用说明: 想知道如何使用配置，请参见：[快速启动](user-guide-quick-start)
+* 配置项说明: 详细配置项，请参见：[配置参考手册](user-guide-configuration-ref)
+* API使用说明: 如果不想使用Spring配置，而希望通过API的方式进行调用，请参见：[API配置](user-guide-configuration#api配置)
+* 配置使用说明: 想知道如何使用配置，请参见：[快速启动](user-guide-quick-start)
 
 示例：
 
-> provider.xml
+**provider.xml**
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -32,7 +32,7 @@
 </beans>
 ```
 
-> 所有标签者支持自定义参数，用于不同扩展点实现的特殊配置。
+所有标签都支持自定义参数，用于不同扩展点实现的特殊配置。
 
 如：
 
@@ -42,8 +42,9 @@
 </dubbo:protocol>
 ```
 
-或：(2.1.0开始支持)
+或：
 
+> 2.1.0开始支持
 > 注意声明：xmlns:p="http://www.springframework.org/schema/p"
 
 ```xml
@@ -54,7 +55,6 @@
     xsi:schemaLocation="http://www.springframework.org/schema/beans        http://www.springframework.org/schema/beans/spring-beans.xsd        http://code.alibabatech.com/schema/dubbo        http://code.alibabatech.com/schema/dubbo/dubbo.xsd">
  
     <dubbo:protocol name="jms" p:queue="http://10.20.160.198/wiki/display/dubbo/10.20.31.22" />
- 
 </beans>
 ```
 
@@ -87,22 +87,22 @@
 
 #### 属性配置
 
-> * 如果公共配置很简单，没有多注册中心，多协议等情况，或者想多个Spring容器想共享配置，可以使用dubbo.properties作为缺省配置。
-> * Dubbo将自动加载classpath根目录下的dubbo.properties，可以通过JVM启动参数：-Ddubbo.properties.file=xxx.properties 改变缺省配置位置。
-> * 如果classpath根目录下存在多个dubbo.properties，比如多个jar包中有dubbo.properties，Dubbo会任意加载，并打印Error日志，后续可能改为抛异常。
+* 如果公共配置很简单，没有多注册中心，多协议等情况，或者想多个Spring容器想共享配置，可以使用dubbo.properties作为缺省配置。
+* Dubbo将自动加载classpath根目录下的dubbo.properties，可以通过JVM启动参数：-Ddubbo.properties.file=xxx.properties 改变缺省配置位置。
+* 如果classpath根目录下存在多个dubbo.properties，比如多个jar包中有dubbo.properties，Dubbo会任意加载，并打印Error日志，后续可能改为抛异常。
 
-映射规则：
+##### 映射规则
     
 * 将XML配置的标签名，加属性名，用点分隔，多个属性拆成多行：
-    * 比如：dubbo.application.name=foo等价于<dubbo:application name="foo" />
-    * 比如：dubbo.registry.address=10.20.153.10:9090等价于<dubbo:registry address="10.20.153.10:9090" />
+    * 比如：dubbo.application.name=foo等价于`<dubbo:application name="foo" />`
+    * 比如：dubbo.registry.address=10.20.153.10:9090等价于`<dubbo:registry address="10.20.153.10:9090" />`
 * 如果XML有多行同名标签配置，可用id号区分，如果没有id号将对所有同名标签生效：
-    * 比如：dubbo.protocol.rmi.port=1234等价于<dubbo:protocol id="rmi" name="rmi" port="1099" /> (协议的id没配时，缺省使用协议名作为id)
-    * 比如：dubbo.registry.china.address=10.20.153.10:9090等价于<dubbo:registry id="china" address="10.20.153.10:9090" />
+    * 比如：dubbo.protocol.rmi.port=1234等价于`<dubbo:protocol id="rmi" name="rmi" port="1099" />` (协议的id没配时，缺省使用协议名作为id)
+    * 比如：dubbo.registry.china.address=10.20.153.10:9090等价于`<dubbo:registry id="china" address="10.20.153.10:9090" />`
     
 典型配置如：
 
-> dubbo.properties
+**dubbo.properties**
 
 ```sh
 dubbo.application.name=foo
@@ -110,7 +110,7 @@ dubbo.application.owner=bar
 dubbo.registry.address=10.20.153.10:9090
 ```
 
-覆盖策略：
+##### 覆盖策略
 
 [[/user-guide/images/dubbo-properties-override.jpg]]
 
@@ -122,7 +122,7 @@ dubbo.registry.address=10.20.153.10:9090
 
 > 2.2.1 以上版本支持
 
-服务提供方注解：
+##### 服务提供方注解
 
 ```java
 import com.alibaba.dubbo.config.annotation.Service;
@@ -135,7 +135,7 @@ public class FooServiceImpl implements FooService {
 }
 ```
 
-服务提供方配置：
+##### 服务提供方配置
 
 ```xml
 <!-- 公共信息，也可以用dubbo.properties配置 -->
@@ -146,7 +146,7 @@ public class FooServiceImpl implements FooService {
 <dubbo:annotation package="com.foo.bar.service" />
 ```
 
-服务消费方注解：
+##### 服务消费方注解
 
 ```java
 import com.alibaba.dubbo.config.annotation.Reference;
@@ -161,7 +161,7 @@ public class BarAction {
 }
 ```
 
-服务消费方配置：
+##### 服务消费方配置
 
 ```xml
 <!-- 公共信息，也可以用dubbo.properties配置 -->
@@ -183,7 +183,7 @@ public class BarAction {
 
 > Spring2.5及以后版本支持component-scan，如果用的是Spring2.0及以前版本，需配置：
 
-```xml
+> ```xml
 <!-- Spring2.0支持@Service注解配置，但不支持package属性自动加载bean的实例，需人工定义bean的实例。-->
 <dubbo:annotation />
 <bean id="barService" class="com.foo.BarServiceImpl" />
@@ -191,9 +191,9 @@ public class BarAction {
 
 #### API配置
 
-> API使用范围
+##### API使用范围
 
-> API仅用于OpenAPI, ESB, Test, Mock等系统集成，普通服务提供方或消费方，请采用配置方式使用Dubbo，请参见：[XML配置](user-guide-configuration#xml配置)
+API仅用于OpenAPI, ESB, Test, Mock等系统集成，普通服务提供方或消费方，请采用配置方式使用Dubbo，请参见：[XML配置](user-guide-configuration#xml配置)
 
 -
 
@@ -204,7 +204,6 @@ public class BarAction {
 ##### (1) 服务提供者：
 
 ```java
-
 import com.alibaba.dubbo.rpc.config.ApplicationConfig;
 import com.alibaba.dubbo.rpc.config.RegistryConfig;
 import com.alibaba.dubbo.rpc.config.ProviderConfig;
@@ -249,7 +248,6 @@ service.export();
 ##### (2) 服务消费者：
 
 ```java
-
 import com.alibaba.dubbo.rpc.config.ApplicationConfig;
 import com.alibaba.dubbo.rpc.config.RegistryConfig;
 import com.alibaba.dubbo.rpc.config.ConsumerConfig;
