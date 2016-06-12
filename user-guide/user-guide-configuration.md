@@ -191,14 +191,13 @@ public class BarAction {
 
 #### API配置
 
-##### API使用范围
+**API使用范围**
 
 API仅用于OpenAPI, ESB, Test, Mock等系统集成，普通服务提供方或消费方，请采用配置方式使用Dubbo，请参见：[XML配置](user-guide-configuration#xml配置)
 
--
+**API属性含义参考**
 
-> API属性含义参考
-> API属性与配置项一对一，各属性含义，请参见：[配置参考手册](user-guide-configuration-ref)，
+API属性与配置项一对一，各属性含义，请参见：[配置参考手册](user-guide-configuration-ref)，
 比如：`ApplicationConfig.setName("xxx")` 对应 `<dubbo:application name="xxx" />`
 
 ##### (1) 服务提供者：
