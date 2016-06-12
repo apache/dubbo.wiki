@@ -2,17 +2,17 @@
 
 ### 快速启动
 
-> Dubbo采用全Spring配置方式，透明化接入应用，对应用没有任何API侵入，只需用Spring加载Dubbo的配置即可，Dubbo基于Spring的Schema扩展进行加载。
+Dubbo采用全Spring配置方式，透明化接入应用，对应用没有任何API侵入，只需用Spring加载Dubbo的配置即可，Dubbo基于Spring的Schema扩展进行加载。
 
-> 如果不想使用Spring配置，而希望通过API的方式进行调用（不推荐），请参见：[API配置](user-guide-configuration#api配置)
+如果不想使用Spring配置，而希望通过API的方式进行调用（不推荐），请参见：[API配置](user-guide-configuration#api配置)
 
 #### 服务提供者
 
-> 完整安装步骤，请参见：[示例提供者安装]()
+> 完整安装步骤，请参见：[示例提供者安装](/admin-guide-install-manual#示例提供者安装)
 
-定义服务接口: (该接口需单独打包，在服务提供方和消费方共享)
+##### 定义服务接口
 
-> DemoService.java
+**DemoService.java**
 
 ```java
 package com.alibaba.dubbo.demo;
@@ -23,10 +23,11 @@ public interface DemoService {
  
 }
 ```
+> 该接口需单独打包，在服务提供方和消费方共享
 
-在服务提供方实现接口：(对服务消费方隐藏实现)
+##### 在服务提供方实现接口
 
-> DemoServiceImpl.java
+**DemoServiceImpl.java**
 
 ```java
 
@@ -42,13 +43,13 @@ public class DemoServiceImpl implements DemoService {
  
 }
 ```
+> 对服务消费方隐藏实现
 
-用Spring配置声明暴露服务：
+##### 用 Spring 配置声明暴露服务
 
-> provider.xml
+**provider.xml**
 
 ```xml
-
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -73,36 +74,32 @@ public class DemoServiceImpl implements DemoService {
 </beans>
 ```
 
-加载Spring配置：
+##### 加载Spring配置
 
-> Provider.java
+**Provider.java**
 
 ```java
-
 import org.springframework.context.support.ClassPathXmlApplicationContext;
  
 public class Provider {
- 
     public static void main(String[] args) throws Exception {
         ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext(new String[] {"http://10.20.160.198/wiki/display/dubbo/provider.xml"});
         context.start();
  
         System.in.read(); // 按任意键退出
     }
- 
 }
 ```
 
 #### 服务消费者
 
-> 完整安装步骤，请参见：[示例消费者安装]()
+> 完整安装步骤，请参见：[示例消费者安装](/admin-guide-install-manual#示例消费者安装)
 
-通过Spring配置引用远程服务：
+##### 通过Spring配置引用远程服务
 
-> consumer.xml
+**consumer.xml**
 
 ```xml
-
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -117,13 +114,12 @@ public class Provider {
  
     <!-- 生成远程服务代理，可以和本地bean一样使用demoService -->
     <dubbo:reference id="demoService" interface="com.alibaba.dubbo.demo.DemoService" />
- 
 </beans>
 ```
 
-加载Spring配置，并调用远程服务：(也可以使用IoC注入)
+##### 加载Spring配置，并调用远程服务
 
-> Consumer.java
+**Consumer.java**
 
 ```java
 import org.springframework.context.support.ClassPathXmlApplicationContext;
@@ -143,3 +139,4 @@ public class Consumer {
  
 }
 ```
+> 也可以使用IoC注入
