@@ -4,7 +4,7 @@
 
 推荐使用Dubbo协议
 
-各协议的性能情况，请参见：[性能测试报告]()
+各协议的性能情况，请参见：[性能测试报告](user-guide-benchmark-report)
 
 #### dubbo://
 
@@ -31,7 +31,6 @@ Dubbo缺省协议不适合传送大数据量的服务，比如传文件，传视
 多端口：
 
 ```xml
-
 <dubbo:protocol name=“dubbo” port=“9090” server=“netty” client=“netty” codec=“dubbo” serialization=“hessian2” charset=“UTF-8” threadpool=“fixed” threads=“100” queues=“0” iothreads=“9” buffer=“8192” accepts=“1000” payload=“8388608” />
 ```
 
@@ -68,25 +67,25 @@ Dubbo协议缺省每服务每提供者每消费者使用单一长连接，如果
 * 适用范围：传入传出参数数据包较小（建议小于100K），消费者比提供者个数多，单一消费者无法压满提供者，尽量不要用dubbo协议传输大文件或超大字符串。
 * 适用场景：常规远程服务方法调用
 
-为什么要消费者比提供者个数多?
+**为什么要消费者比提供者个数多?**
 
 因dubbo协议采用单一长连接，假设网络为千兆网卡(1024Mbit=128MByte)，根据测试经验数据每条连接最多只能压满7MByte(不同的环境可能不一样，供参考)，理论上1个服务提供者需要20个服务消费者才能压满网卡。
 
-为什么不能传大包?
+**为什么不能传大包?**
 
 因dubbo协议采用单一长连接，如果每次请求的数据包大小为500KByte，假设网络为千兆网卡(1024Mbit=128MByte)，每条连接最大7MByte(不同的环境可能不一样，供参考)，单个服务提供者的TPS(每秒处理事务数)最大为：128MByte / 500KByte = 262。单个消费者调用单个服务提供者的TPS(每秒处理事务数)最大为：7MByte / 500KByte = 14。如果能接受，可以考虑使用，否则网络将成为瓶颈。
 
-为什么采用异步单一长连接?
+**为什么采用异步单一长连接?**
 
 因为服务的现状大都是服务提供者少，通常只有几台机器，而服务的消费者多，可能整个网站都在访问该服务，比如Morgan的提供者只有6台提供者，却有上百台消费者，每天有1.5亿次调用，如果采用常规的hessian服务，服务提供者很容易就被压跨，通过单一连接，保证单一消费者不会压死提供者，长连接，减少连接握手验证等，并使用异步IO，复用线程池，防止C10K问题。
 
 (1) 约束：
 
 * 参数及返回值需实现Serializable接口
-* 参数及返回值不能自定义实现List, Map, Number, Date, Calendar等接口，只能用JDK自带的实现，因为hessian会做特殊处理，自定义实现类中的属性值都会丢失。()
+* 参数及返回值不能自定义实现List, Map, Number, Date, Calendar等接口，只能用JDK自带的实现，因为hessian会做特殊处理，自定义实现类中的属性值都会丢失。
 * Hessian序列化，只传成员属性值和值的类型，不传方法或静态变量，兼容情况：(由吴亚军提供)
 
-数据通讯  | 情况 | 结果
+    数据通讯  | 情况 | 结果
 ------------- | ------------- | -------------
 A->B  | 类A多一种 属性（或者说类B少一种 属性）| 不抛异常，A多的那 个属性的值，B没有， 其他正常
 A->B  | 枚举A多一种 枚举（或者说B少一种 枚举），A使用多 出来的枚举进行传输 | 抛异常
@@ -94,9 +93,9 @@ A->B | 枚举A多一种 枚举（或者说B少一种 枚举），A不使用 多�
 A->B | A和B的属性 名相同，但类型不相同 | 抛异常
 A->B | serialId 不相同 | 正常传输
 
-总结：会抛异常的情况：枚 举值一边多一种，一边少一种，正好使用了差别的那种，或者属性名相同，类型不同
+    总结：会抛异常的情况：枚举值一边多一种，一边少一种，正好使用了差别的那种，或者属性名相同，类型不同
 
-接口增加方法，对客户端无影响，如果该方法不是客户端需要的，客户端不需要重新部署；输入参数和结果集中增加属性，对客户端无影响，如果客户端并不需要新属性，不用重新部署；
+接口增加方法，对客户端无影响，如果该方法不是客户端需要的，客户端不需要重新部署。输入参数和结果集中增加属性，对客户端无影响，如果客户端并不需要新属性，不用重新部署。
 
 输入参数和结果集属性名变化，对客户端序列化无影响，但是如果客户端不重新部署，不管输入还是输出，属性名变化的属性值是获取不到的。
 
@@ -104,7 +103,7 @@ A->B | serialId 不相同 | 正常传输
 
 (2) 配置：
 
-> dubbo.properties
+**dubbo.properties**
 
 ```sh
 dubbo.service.protocol=dubbo
@@ -118,7 +117,10 @@ RMI协议采用JDK标准的java.rmi.*实现，采用阻塞式短连接和JDK标�
 
 请检查应用：
 
-将commons-collections3 请升级到 [3.2.2版本](https://commons.apache.org/proper/commons-collections/release_3_2_2.html)，将commons-collections4 请升级到 [4.1版本](https://commons.apache.org/proper/commons-collections/release_4_1.html)，新版本的commons-collections解决了该问题
+* 将commons-collections3 请升级到 [3.2.2版本](https://commons.apache.org/proper/commons-collections/release_3_2_2.html)
+* 将commons-collections4 请升级到 [4.1版本](https://commons.apache.org/proper/commons-collections/release_4_1.html)
+
+新版本的commons-collections解决了该问题
 
 如果服务接口继承了java.rmi.Remote接口，可以和原生RMI互操作，即：
 
@@ -179,7 +181,8 @@ Java标准的远程调用协议
 * dubbo配置中的超时时间对rmi无效，需使用java启动参数设置：-Dsun.rmi.transport.tcp.responseTimeout=3000，参见下面的RMI配置
 
 (2) 配置：
-> dubbo.properties
+
+**dubbo.properties**
 
 ```
 dubbo.service.protocol=rmi
@@ -357,7 +360,7 @@ registry.register(URL.valueOf("redis://10.20.153.11/com.foo.BarService?category=
 <dubbo:reference id="store" interface="com.foo.StoreService" url="redis://10.20.153.10:6379" />
 ```
 
-方法名建议和redis的标准方法名相同，即：get(key), set(key, value), delete(key)。
+方法名建议和redis的标准方法名相同，即：get(key), set(key, value), delet(key)。
 
 如果方法名和redis的标准方法名不相同，则需要配置映射关系：(其中"p:xxx"为spring的标准p标签)
 
