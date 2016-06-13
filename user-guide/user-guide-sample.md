@@ -1,5 +1,9 @@
 [**HOME**](Home) > **用户指南**
 
+### 示例
+
+想完整的运行起来，请参见：[快速启动](user-guide-quick-start)，这里只列出各种场景的配置方式。以下示例全部使用基于Spring的[Xml配置](user-guide-configuration#xml配置)作为参考，如果不想使用Spring，而希望通过API的方式进行调用，请参见：[API配置](user-guide-configuration#api配置)
+
 * [启动时检查](#启动时检查)
 * [集群容错](#集群容错)
 * [负载均衡](#负载均衡)
@@ -45,10 +49,6 @@
 * [服务容器](#服务容器)
 * [Reference Config缓存](#Reference Config缓存)
 * [分布式事务](#分布式事务)
-
-### 示例
-
-想完整的运行起来，请参见：[快速启动](user-guide-quick-start)，这里只列出各种场景的配置方式。以下示例全部使用基于Spring的[Xml配置](user-guide-configuration#xml配置)作为参考，如果不想使用Spring，而希望通过API的方式进行调用，请参见：[API配置](user-guide-configuration#api配置)
 
 #### 启动时检查
 
