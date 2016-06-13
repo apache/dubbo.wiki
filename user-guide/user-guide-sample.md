@@ -48,33 +48,36 @@
 
 ### 示例
 
-> 想完整的运行起来，请参见：[快速启动]()，这里只列出各种场景的配置方式。以下示例全部使用基于Spring的[Xml配置]()作为参考，如果不想使用Spring，而希望通过API的方式进行调用，请参见：[API配置]()
+想完整的运行起来，请参见：[快速启动](user-guide-quick-start)，这里只列出各种场景的配置方式。以下示例全部使用基于Spring的[Xml配置](user-guide-configuration#xml配置)作为参考，如果不想使用Spring，而希望通过API的方式进行调用，请参见：[API配置](user-guide-configuration#api配置)
 
 #### 启动时检查
 
-> Dubbo缺省会在启动时检查依赖的服务是否可用，不可用时会抛出异常，阻止Spring初始化完成，以便上线时，能及早发现问题，默认check=true。如果你的Spring容器是懒加载的，或者通过API编程延迟引用服务，请关闭check，否则服务临时不可用时，会抛出异常，拿到null引用，如果check=false，总是会返回引用，当服务恢复时，能自动连上。
+Dubbo缺省会在启动时检查依赖的服务是否可用，不可用时会抛出异常，阻止Spring初始化完成，以便上线时，能及早发现问题，默认 `check="true"`。如果你的Spring容器是懒加载的，或者通过API编程延迟引用服务，请关闭check，否则服务临时不可用时，会抛出异常，拿到null引用，如果 `check="false"`，总是会返回引用，当服务恢复时，能自动连上。
 
-可以通过check="false"关闭检查，比如，测试时，有些服务不关心，或者出现了循环依赖，必须有一方先启动。
+可以通过 `check="false"` 关闭检查，比如，测试时，有些服务不关心，或者出现了循环依赖，必须有一方先启动。
 
-关闭某个服务的启动时检查：(没有提供者时报错)
+##### 关闭某个服务的启动时检查：
+> 没有提供者时报错
 
 ```xml
 <dubbo:reference interface="com.foo.BarService" check="false" />
 ```
 
-关闭所有服务的启动时检查：(没有提供者时报错)
+##### 关闭所有服务的启动时检查：
+> 没有提供者时报错
 
 ```xml
 <dubbo:consumer check="false" />
 ```
 
-关闭注册中心启动时检查：(注册订阅失败时报错)
+##### 关闭注册中心启动时检查：
+> 注册订阅失败时报错
 
 ```xml
 <dubbo:registry check="false" />
 ```
 
-也可以用dubbo.properties配置
+##### 也可以用dubbo.properties配置
 
 ```sh
 dubbo.reference.com.foo.BarService.check=false
@@ -83,7 +86,7 @@ dubbo.consumer.check=false
 dubbo.registry.check=false
 ```
 
-也可以用-D参数
+##### 也可以用-D参数
 
 ```sh
 java -Ddubbo.reference.com.foo.BarService.check=false
@@ -95,7 +98,7 @@ java -Ddubbo.registry.check=false
 **注意区别**
 
 * dubbo.reference.check=false，强制改变所有reference的check值，就算配置中有声明，也会被覆盖。
-* dubbo.consumer.check=false，是设置check的缺省值，如果配置中有显式的声明，如：<dubbo:reference check="true"/>，不会受影响。
+* dubbo.consumer.check=false，是设置check的缺省值，如果配置中有显式的声明，如：`<dubbo:reference check="true"/>`，不会受影响。
 * dubbo.registry.check=false，前面两个都是指订阅成功，但提供者列表是否为空是否报错，如果注册订阅失败时，也允许启动，需使用此选项，将在后台定时重试。
 
 引用缺省是延迟初始化的，只有引用被注入到其它Bean，或被getBean()获取，才会初始化。
@@ -119,43 +122,43 @@ java -Ddubbo.registry.check=false
 * Router负责从多个Invoker中按路由规则选出子集，比如读写分离，应用隔离等。
 * LoadBalance负责从多个Invoker中选出具体的一个用于本次调用，选的过程包含了负载均衡算法，调用失败后，需要重选
 
-**集群容错模式**
+##### 集群容错模式
 
-可以自行扩展集群容错策略，参见：[集群扩展]()
+可以自行扩展集群容错策略，参见：[集群扩展](dev-guide-spi-reference-manual#集群扩展)
 
-##### Failover Cluster
+###### Failover Cluster
 
 * 失败自动切换，当出现失败，重试其它服务器。(缺省)
 * 通常用于读操作，但重试会带来更长延迟。
-* 可通过retries="2"来设置重试次数(不含第一次)。
+* 可通过 `retries="2"` 来设置重试次数(不含第一次)。
 
-##### Failfast Cluster
+###### Failfast Cluster
 
 * 快速失败，只发起一次调用，失败立即报错。
 * 通常用于非幂等性的写操作，比如新增记录。
 
-##### Failsafe Cluster
+###### Failsafe Cluster
 
 * 失败安全，出现异常时，直接忽略。
 * 通常用于写入审计日志等操作。
 
-##### Failback Cluster
+###### Failback Cluster
 
 * 失败自动恢复，后台记录失败请求，定时重发。
 * 通常用于消息通知操作。
 
-##### Forking Cluster
+###### Forking Cluster
 
 * 并行调用多个服务器，只要一个成功即返回。
 * 通常用于实时性要求较高的读操作，但需要浪费更多服务资源。
-* 可通过forks="2"来设置最大并行数。
+* 可通过 `forks="2"` 来设置最大并行数。
 
-##### Broadcast Cluster
+###### Broadcast Cluster
 
 * 广播调用所有提供者，逐个调用，任意一台报错则报错。(2.1.0开始支持)
 * 通常用于通知所有提供者更新缓存或日志等本地资源信息。
 
-重试次数配置如：(failover集群模式生效)
+重试次数配置如: (failover集群模式生效)
 
 ```xml
 <dubbo:service retries="2" />
@@ -175,7 +178,7 @@ java -Ddubbo.registry.check=false
 </dubbo:reference>
 ```
 
-集群模式配置如
+集群模式配置如:
 
 ```xml
 <dubbo:service cluster="failsafe" />
@@ -189,7 +192,7 @@ java -Ddubbo.registry.check=false
 
 #### 负载均衡
 
-在集群负载均衡时，Dubbo提供了多种均衡策略，缺省为random随机调用。可以自行扩展负载均衡策略，参见：[负载均衡扩展]()
+在集群负载均衡时，Dubbo提供了多种均衡策略，缺省为random随机调用。可以自行扩展负载均衡策略，参见：[负载均衡扩展](dev-guide-spi-reference-manual#负载均衡扩展)
 
 ##### Random LoadBalance
 
@@ -199,7 +202,7 @@ java -Ddubbo.registry.check=false
 ##### RoundRobin LoadBalance
 
 * 轮循，按公约后的权重设置轮循比率。
-* 存在慢的提供者累积请求问题，比如：第二台机器很慢，但没挂，当请求调到第二台时就卡在那，久而久之，所有请求都卡在调到第二台上。
+* 存在慢的提供者累积请求的问题，比如：第二台机器很慢，但没挂，当请求调到第二台时就卡在那，久而久之，所有请求都卡在调到第二台上。
 
 ##### LeastActive LoadBalance
 
@@ -246,29 +249,29 @@ java -Ddubbo.registry.check=false
 
 [[/user-guide/images/dubbo-protocol.jpg]]
 
-**事件处理线程说明**
+事件处理线程说明
 
 如果事件处理的逻辑能迅速完成，并且不会发起新的IO请求，比如只是在内存中记个标识，则直接在IO线程上处理更快，因为减少了线程池调度。
 
 但如果事件处理逻辑较慢，或者需要发起新的IO请求，比如需要查询数据库，则必须派发到线程池，否则IO线程阻塞，将导致不能接收其它请求。
 
-如果用IO线程处理事件，又在事件处理过程中发起新的IO请求，比如在连接事件中发起登录请求，会报“可能引发死锁”异常，但不会真死锁
+如果用IO线程处理事件，又在事件处理过程中发起新的IO请求，比如在连接事件中发起登录请求，会报“可能引发死锁”异常，但不会真死锁。
 
-Dispatcher
+##### Dispatcher
 
-* all 所有消息都派发到线程池，包括请求，响应，连接事件，断开事件，心跳等。
-* direct 所有消息都不派发到线程池，全部在IO线程上直接执行。
-* message 只有请求响应消息派发到线程池，其它连接断开事件，心跳等消息，直接在IO线程上执行。
-* execution 只请求消息派发到线程池，不含响应，响应和其它连接断开事件，心跳等消息，直接在IO线程上执行。
-* connection 在IO线程上，将连接断开事件放入队列，有序逐个执行，其它消息派发到线程池。
+* `all` 所有消息都派发到线程池，包括请求，响应，连接事件，断开事件，心跳等。
+* `direct` 所有消息都不派发到线程池，全部在IO线程上直接执行。
+* `message` 只有请求响应消息派发到线程池，其它连接断开事件，心跳等消息，直接在IO线程上执行。
+* `execution` 只请求消息派发到线程池，不含响应，响应和其它连接断开事件，心跳等消息，直接在IO线程上执行。
+* `connection` 在IO线程上，将连接断开事件放入队列，有序逐个执行，其它消息派发到线程池。
 
-ThreadPool
+##### ThreadPool
 
-* fixed 固定大小线程池，启动时建立线程，不关闭，一直持有。(缺省)
-* cached 缓存线程池，空闲一分钟自动删除，需要时重建。
-* limited 可伸缩线程池，但池中的线程数只会增长不会收缩。(为避免收缩时突然来了大流量引起的性能问题)。
+* `fixed` 固定大小线程池，启动时建立线程，不关闭，一直持有。(缺省)
+* `cached` 缓存线程池，空闲一分钟自动删除，需要时重建。
+* `limited` 可伸缩线程池，但池中的线程数只会增长不会收缩。(为避免收缩时突然来了大流量引起的性能问题)。
 
-配置如
+配置如下:
 
 ```xml
 <dubbo:protocol name="dubbo" dispatcher="all" threadpool="fixed" threads="100" />
@@ -280,23 +283,25 @@ ThreadPool
 
 [[/user-guide/images/dubbo-directly.jpg]]
 
-* 如果是线上需求需要点对点，可在<dubbo:reference>中配置url指向提供者，将绕过注册中心，多个地址用分号隔开，配置如下：(1.0.6及以上版本支持)
-    
+* 如果是线上需求需要点对点，可在 `<dubbo:reference>` 中配置url指向提供者，将绕过注册中心，多个地址用分号隔开，配置如下：
+    > 1.0.6及以上版本支持
+
     ```xml
     <dubbo:reference id="xxxService" interface="com.alibaba.xxx.XxxService" url="dubbo://localhost:20890" />
     ```
     
-* 在JVM启动参数中加入-D参数映射服务地址，如：(key为服务名，value为服务提供者url，此配置优先级最高，1.0.15及以上版本支持)
+* 在JVM启动参数中加入-D参数映射服务地址，如：
 
-    ```xml
+    > key为服务名，value为服务提供者url，此配置优先级最高，1.0.15及以上版本支持
+
+    ```sh
     java -Dcom.alibaba.xxx.XxxService=dubbo://localhost:20890
     ```
-    
-    > **注意**
-为了避免复杂化线上环境，不要在线上使用这个功能，只应在测试阶段使用。
 
 * 如果服务比较多，也可以用文件映射，如：
-(用-Ddubbo.resolve.file指定映射文件路径，此配置优先级高于`<dubbo:reference>`中的配置，1.0.15及以上版本支持) (2.0以上版本自动加载${user.home}/dubbo-resolve.properties文件，不需要配置)
+
+    > 用-Ddubbo.resolve.file指定映射文件路径，此配置优先级高于`<dubbo:reference>`中的配置，1.0.15及以上版本支持
+    > 2.0以上版本自动加载${user.home}/dubbo-resolve.properties文件，不需要配置
 
     ```sh
     java -Ddubbo.resolve.file=xxx.properties
@@ -308,7 +313,8 @@ ThreadPool
     com.alibaba.xxx.XxxService=dubbo://localhost:20890
     ```
     
-    > **注意**
+**注意**
+
 为了避免复杂化线上环境，不要在线上使用这个功能，只应在测试阶段使用。
 
 #### 只订阅
@@ -375,7 +381,9 @@ ThreadPool
 
 服务提供者初次注册时为禁用状态，需人工启用，断线时，将不会被自动删除，需人工禁用。
 
-如果是一个第三方独立提供者，比如memcached等，可以直接向注册中心写入提供者地址信息，消费者正常使用：(通常由脚本监控中心页面等调用)
+如果是一个第三方独立提供者，比如memcached等，可以直接向注册中心写入提供者地址信息，消费者正常使用：
+
+> 通常由脚本监控中心页面等调用
 
 ```java
 RegistryFactory registryFactory = ExtensionLoader.getExtensionLoader(RegistryFactory.class).getAdaptiveExtension();
@@ -385,13 +393,13 @@ registry.register(URL.valueOf("memcached://10.20.153.11/com.foo.BarService?categ
 
 #### 多协议
 
-可以自行扩展协议，参见：[协议扩展]()
+可以自行扩展协议，参见：[协议扩展](dev-guide-spi-reference-manual#协议扩展)
 
 ##### (1) 不同服务不同协议
 
 比如：不同服务在性能上适用不同协议进行传输，比如大数据用短连接协议，小数据大并发用长连接协议
 
-> consumer.xml
+**consumer.xml**
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -418,10 +426,9 @@ registry.register(URL.valueOf("memcached://10.20.153.11/com.foo.BarService?categ
 
 比如：需要与http客户端互操作
 
-> consumer.xml
+**consumer.xml**
 
 ```xml
-
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -442,13 +449,13 @@ registry.register(URL.valueOf("memcached://10.20.153.11/com.foo.BarService?categ
 
 #### 多注册中心
 
-可以自行扩展注册中心，参见：[注册中心扩展]()
+可以自行扩展注册中心，参见：[注册中心扩展](dev-guide-spi-reference-manual#注册中心扩展)
 
 ##### (1) 多注册中心注册
 
 比如：中文站有些服务来不及在青岛部署，只在杭州部署，而青岛的其它应用需要引用此服务，就可以将服务同时注册到两个注册中心。
 
-> consumer.xml
+**consumer.xml**
 
 ```xml
 
@@ -473,7 +480,7 @@ registry.register(URL.valueOf("memcached://10.20.153.11/com.foo.BarService?categ
 
 比如：CRM有些服务是专门为国际站设计的，有些服务是专门为中文站设计的。
 
-> consumer.xml
+**consumer.xml**
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -500,7 +507,7 @@ registry.register(URL.valueOf("memcached://10.20.153.11/com.foo.BarService?categ
 
 比如：CRM需同时调用中文站和国际站的PC2服务，PC2在中文站和国际站均有部署，接口及版本号都一样，但连的数据库不一样。
 
-> consumer.xml
+**consumer.xml**
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -525,7 +532,7 @@ registry.register(URL.valueOf("memcached://10.20.153.11/com.foo.BarService?categ
 
 如果只是测试环境临时需要连接两个不同注册中心，使用竖号分隔多个不同注册中心地址：
 
-> consumer.xml
+**consumer.xml**
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -548,17 +555,23 @@ registry.register(URL.valueOf("memcached://10.20.153.11/com.foo.BarService?categ
 
 当一个接口有多种实现时，可以用group区分。
 
+**服务**
+
 ```xml
 <dubbo:service group="feedback" interface="com.xxx.IndexService" />
 <dubbo:service group="member" interface="com.xxx.IndexService" />
 ```
+
+**引用**
 
 ```xml
 <dubbo:reference id="feedbackIndexService" group="feedback" interface="com.xxx.IndexService" />
 <dubbo:reference id="memberIndexService" group="member" interface="com.xxx.IndexService" />
 ```
 
-任意组：(2.2.0以上版本支持，总是只调一个可用组的实现)
+任意组：
+
+> 2.2.0以上版本支持，总是只调一个可用组的实现
 
 ```xml
 <dubbo:reference id="barService" interface="com.foo.BarService" group="*" />
@@ -570,17 +583,25 @@ registry.register(URL.valueOf("memcached://10.20.153.11/com.foo.BarService?categ
 
 在低压力时间段，先升级一半提供者为新版本，再将所有消费者升级为新版本，然后将剩下的一半提供者升级为新版本
 
+**老版本服务**
+
 ```xml
 <dubbo:service interface="com.foo.BarService" version="1.0.0" />
 ```
+
+**新版本服务**
 
 ```xml
 <dubbo:service interface="com.foo.BarService" version="2.0.0" />
 ```
 
+**引用老版本**
+
 ```xml
 <dubbo:reference id="barService" interface="com.foo.BarService" version="1.0.0" />
 ```
+
+**引用新版本**
 
 ```xml
 <dubbo:reference id="barService" interface="com.foo.BarService" version="2.0.0" />
@@ -598,19 +619,21 @@ registry.register(URL.valueOf("memcached://10.20.153.11/com.foo.BarService?categ
 
 从2.1.0版本开始支持, 代码参见：https://github.com/alibaba/dubbo/tree/master/dubbo-test/dubbo-test-examples/src/main/java/com/alibaba/dubbo/examples/merge
 
-配置如：(搜索所有分组)
+配置如：
+
+**搜索所有分组**
 
 ```xml
 <dubbo:reference interface="com.xxx.MenuService" group="*" merger="true" />
 ```
 
-或：(合并指定分组)
+**合并指定分组**
 
 ```xml
 <dubbo:reference interface="com.xxx.MenuService" group="aaa,bbb" merger="true" />
 ```
 
-或：(指定方法合并结果，其它未指定的方法，将只调用一个Group)
+**指定方法合并结果，其它未指定的方法，将只调用一个Group**
 
 ```xml
 <dubbo:reference interface="com.xxx.MenuService" group="*">
@@ -618,7 +641,7 @@ registry.register(URL.valueOf("memcached://10.20.153.11/com.foo.BarService?categ
 </dubbo:service>
 ```
 
-或：(某个方法不合并结果，其它都合并结果)
+**某个方法不合并结果，其它都合并结果**
 
 ```xml
 <dubbo:reference interface="com.xxx.MenuService" group="*" merger="true">
@@ -626,8 +649,8 @@ registry.register(URL.valueOf("memcached://10.20.153.11/com.foo.BarService?categ
 </dubbo:service>
 ```
 
-或：(指定合并策略，缺省根据返回值类型自动匹配，如果同一类型有两个合并器时，需指定合并器的名称)
-参见：[合并结果扩展]()
+**指定合并策略，缺省根据返回值类型自动匹配，如果同一类型有两个合并器时，需指定合并器的名称**
+参见：[合并结果扩展](dev-guide-spi-reference-manual#合并结果扩展)
 
 ```xml
 <dubbo:reference interface="com.xxx.MenuService" group="*">
@@ -635,7 +658,7 @@ registry.register(URL.valueOf("memcached://10.20.153.11/com.foo.BarService?categ
 </dubbo:service>
 ```
 
-或：(指定合并方法，将调用返回结果的指定方法进行合并，合并方法的参数类型必须是返回结果类型本身)
+**指定合并方法，将调用返回结果的指定方法进行合并，合并方法的参数类型必须是返回结果类型本身**
 
 ```xml
 <dubbo:reference interface="com.xxx.MenuService" group="*">
@@ -645,13 +668,13 @@ registry.register(URL.valueOf("memcached://10.20.153.11/com.foo.BarService?categ
 
 #### 参数验证
 
-参数验证功能是基于JSR303实现的，用户只需标识JSR303标准的验证Annotation，并通过声明filter来实现验证。
+参数验证功能是基于 [JSR303](https://jcp.org/en/jsr/detail?id=303) 实现的，用户只需标识JSR303标准的验证Annotation，并通过声明filter来实现验证。
 
 2.1.0以上版本支持, 完整示例代码参见：https://github.com/alibaba/dubbo/tree/master/dubbo-test/dubbo-test-examples/src/main/java/com/alibaba/dubbo/examples/validation
 
-验证方式可扩展，参见：[Validation扩展点]()
+验证方式可扩展，参见：[验证扩展](dev-guide-spi-reference-manual#验证扩展)
 
-参数标注示例：
+##### 参数标注示例
 
 ```java
 
@@ -731,7 +754,7 @@ public class ValidationParameter implements Serializable {
 }
 ```
 
-分组验证示例：
+##### 分组验证示例
 
 ```java
 public interface ValidationService { // 缺省可按服务接口区分验证场景，如：@NotNull(groups = ValidationService.class)
@@ -742,10 +765,9 @@ public interface ValidationService { // 缺省可按服务接口区分验证场�
 }
 ```
 
-关联验证示例：
+##### 关联验证示例
 
 ```java
-
 import javax.validation.GroupSequence;
  
 public interface ValidationService {
@@ -759,7 +781,7 @@ public interface ValidationService {
 }
 ```
 
-参数验证示例：
+##### 参数验证示例
 
 ```java
 import javax.validation.constraints.Min;
@@ -773,19 +795,19 @@ public interface ValidationService {
 }
 ```
 
-在客户端验证参数：
+##### 在客户端验证参数
 
 ```xml
 <dubbo:reference id="validationService" interface="com.alibaba.dubbo.examples.validation.api.ValidationService" validation="true" />
 ```
 
-在服务器端验证参数：
+##### 在服务器端验证参数
 
 ```xml
 <dubbo:service interface="com.alibaba.dubbo.examples.validation.api.ValidationService" ref="validationService" validation="true" />
 ```
 
-验证异常信息：
+##### 验证异常信息
 
 ```java
 import javax.validation.ConstraintViolationException;
@@ -818,7 +840,7 @@ public class ValidationConsumer {
 }
 ```
 
-需要加入依赖：
+##### 需要加入依赖
 
 ```xml
 <dependency>
@@ -839,11 +861,11 @@ public class ValidationConsumer {
 
 2.1.0以上版本支持, 示例代码：https://github.com/alibaba/dubbo/tree/master/dubbo-test/dubbo-test-examples/src/main/java/com/alibaba/dubbo/examples/cache
 
-* lru 基于最近最少使用原则删除多余缓存，保持最热的数据被缓存。
-* threadlocal 当前线程缓存，比如一个页面渲染，用到很多portal，每个portal都要去查用户信息，通过线程缓存，可以减少这种多余访问。
-* jcache 与 [JSR107](http://jcp.org/en/jsr/detail?id=107%27) 集成，可以桥接各种缓存实现。
+* `lru` 基于最近最少使用原则删除多余缓存，保持最热的数据被缓存。
+* `threadlocal` 当前线程缓存，比如一个页面渲染，用到很多portal，每个portal都要去查用户信息，通过线程缓存，可以减少这种多余访问。
+* `jcache` 与 [JSR107](http://jcp.org/en/jsr/detail?id=107%27) 集成，可以桥接各种缓存实现。
 
-缓存类型可扩展，参见：[CacheFactory扩展点]()
+缓存类型可扩展，参见：[CacheFactory扩展点](dev-guide-spi-reference-manual#缓存扩展)
 
 配置如：
 
@@ -998,7 +1020,7 @@ assert(status.equals("OK"));
 
 上下文中存放的是当前调用过程中所需的环境信息。
 
-所有配置信息都将转换为URL的参数，参见 [配置项一览表]() 中的“对应URL参数”一列。
+所有配置信息都将转换为URL的参数，参见 [配置项一览表](user-guide-configuration-ref) 中的“对应URL参数”一列。
 
 > **注意**
 RpcContext是一个ThreadLocal的临时状态记录器，当接收到RPC请求，或发起RPC请求时，RpcContext的状态都会变化。
@@ -1063,15 +1085,13 @@ public class XxxServiceImpl implements XxxService {
 
 #### 异步调用
 
-基于NIO的非阻塞实现并行调用，客户端不需要启动多线程即可完成并行调用多个远程服务，相对多线程开销较小。
-
-2.0.6及其以上版本支持
+基于NIO的非阻塞实现并行调用，客户端不需要启动多线程即可完成并行调用多个远程服务，相对多线程开销较小。2.0.6及其以上版本支持
 
 [[/user-guide/images/future.jpg]]
 
 配置声明：
 
-> consumer.xml
+**consumer.xml**
 
 ```xml
 <dubbo:reference id="fooService" interface="com.alibaba.foo.FooService">
@@ -1101,14 +1121,14 @@ Bar bar = barFuture.get(); // 同理等待bar返回。
 
 你也可以设置是否等待消息发出：(异步总是不等待返回)
 
-* sent="true" 等待消息发出，消息发送失败将抛出异常。
-* sent="false" 不等待消息发出，将消息放入IO队列，即刻返回。
+* `sent="true"` 等待消息发出，消息发送失败将抛出异常。
+* `sent="false"` 不等待消息发出，将消息放入IO队列，即刻返回。
 
 ```xml
 <dubbo:method name="findFoo" async="true" sent="true" />
 ```
 
-如果你只是想异步，完全忽略返回值，可以配置return="false"，以减少Future对象的创建和管理成本：
+如果你只是想异步，完全忽略返回值，可以配置 `return="false"`，以减少Future对象的创建和管理成本：
 
 ```xml
 <dubbo:method name="findFoo" async="true" return="false" />
@@ -1150,11 +1170,11 @@ Bar bar = barFuture.get(); // 同理等待bar返回。
 <dubbo:service injvm="true" .../>
 ```
 
-> 注意：服务暴露与服务引用都需要声明injvm="true"
+> 注意：服务暴露与服务引用都需要声明 `injvm="true"`
 
-自动暴露、引用本地服务
+##### 自动暴露、引用本地服务
 
-从 dubbo 2.2.0 开始，每个服务默认都会在本地暴露；在引用服务的时候，默认优先引用本地服务；如果希望引用远程服务可以使用一下配置强制引用远程服务。
+从 dubbo 2.2.0 开始，每个服务默认都会在本地暴露。在引用服务的时候，默认优先引用本地服务。如果希望引用远程服务可以使用一下配置强制引用远程服务。
 
 ```xml
 <dubbo:reference ... scope="remote" />
@@ -1170,7 +1190,7 @@ Bar bar = barFuture.get(); // 同理等待bar返回。
 
 服务接口示例
 
-> CallbackService.java
+**CallbackService.java**
 
 ```java
 package com.callback;
@@ -1180,7 +1200,7 @@ public interface CallbackService {
 }
 ```
 
-> CallbackListener.java
+**CallbackListener.java**
 
 ```java
 package com.callback;
@@ -1194,7 +1214,7 @@ public interface CallbackListener {
 
 服务提供者接口实现示例
 
-> CallbackServiceImpl.java
+**CallbackServiceImpl.java**
 
 ```java
 package com.callback.impl;
@@ -1262,7 +1282,7 @@ public class CallbackServiceImpl implements CallbackService {
 
 服务消费者配置示例
 
-> consumer.xml
+**consumer.xml**
 
 ```xml
 <dubbo:reference id="callbackService" interface="com.callback.CallbackService" />
@@ -1270,7 +1290,7 @@ public class CallbackServiceImpl implements CallbackService {
 
 服务消费者调用示例
 
-> CallbackServiceTest.java
+**CallbackServiceTest.java**
 
 ```java
 ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("classpath:consumer.xml");
@@ -1287,13 +1307,11 @@ callbackService.addListener("http://10.20.160.198/wiki/display/dubbo/foo.bar", n
 
 #### 事件通知
 
-在调用之前，调用之后，出现异常时，会触发oninvoke, onreturn, onthrow三个事件，可以配置当事件发生时，通知哪个类的哪个方法。
-
-支持版本：2.0.7之后
+在调用之前，调用之后，出现异常时，会触发oninvoke, onreturn, onthrow三个事件，可以配置当事件发生时，通知哪个类的哪个方法。支持版本：2.0.7之后
 
 ##### (1) 服务提供者与消费者共享服务接口
 
-> IDemoService.java
+**IDemoService.java**
 
 ```java
 interface IDemoService {
@@ -1303,7 +1321,7 @@ interface IDemoService {
 
 ##### (2) 服务提供者实现
 
-> DemoServiceImpl.java
+**DemoServiceImpl.java**
 
 ```java
 
@@ -1316,7 +1334,7 @@ class NormalDemoService implements IDemoService {
 
 ##### (3) 服务提供者配置
 
-> provider.xml
+**provider.xml**
 
 ```xml
 <dubbo:application name="rpc-callback-demo" />
@@ -1327,20 +1345,20 @@ class NormalDemoService implements IDemoService {
 
 ##### (4) 服务消费者Callback接口及实现
 
-> Nofify.java
+**Notify.java**
 
 ```java
-interface Nofify {
+interface Notify {
     public void onreturn(Person msg, Integer id);
     public void onthrow(Throwable ex, Integer id);
 }
 ```
 
-> NofifyImpl.java
+**NotifyImpl.java**
 
 ```java
 
-class NofifyImpl implements Nofify {
+class NotifyImpl implements Notify {
     public Map<Integer, Person>    ret    = new HashMap<Integer, Person>();
     public Map<Integer, Throwable> errors = new HashMap<Integer, Throwable>();
     public void onreturn(Person msg, Integer id) {
@@ -1355,7 +1373,7 @@ class NofifyImpl implements Nofify {
 
 ##### (5) 服务消费者Callback接口及实现
 
-> consumer.xml
+**consumer.xml**
 
 ```xml
 <bean id ="demoCallback" class = "com.alibaba.dubbo.callback.implicit.NofifyImpl" />
@@ -1364,19 +1382,21 @@ class NofifyImpl implements Nofify {
 </dubbo:reference>
 ```
 
-> 注：
 callback与async功能正交分解：
-async=true，表示结果是否马上返回.
-onreturn 表示是否需要回调.
+
+* async=true，表示结果是否马上返回.
+* onreturn 表示是否需要回调.
+
 组合情况：(async=false 默认)
-异步回调模式：async=true onreturn="xxx"
-同步回调模式：async=false onreturn="xxx"
-异步无回调 ：async=true
-同步无回调 ：async=false
+
+* 异步回调模式：async=true onreturn="xxx"
+* 同步回调模式：async=false onreturn="xxx"
+* 异步无回调 ：async=true
+* 同步无回调 ：async=false
 
 ##### (6) TEST CASE
 
-> Test.java
+**Test.java**
 
 ```java
 IDemoService demoService = (IDemoService) context.getBean("demoService");
@@ -1397,7 +1417,7 @@ Assert.assertEquals(requestId, notify.ret.get(requestId).getId());
 
 #### 本地存根
 
-远程服务后，客户端通常只剩下接口，而实现全在服务器端，但提供方有些时候想在客户端也执行部分逻辑，比如：做ThreadLocal缓存，提前验证参数，调用失败后伪造容错数据等等，此时就需要在API中带上Stub，客户端生成Proxy实，会把Proxy通过构造函数传给Stub，然后把Stub暴露组给用户，Stub可以决定要不要去调Proxy。
+远程服务后，客户端通常只剩下接口，而实现全在服务器端，但提供方有些时候想在客户端也执行部分逻辑，比如：做ThreadLocal缓存，提前验证参数，调用失败后伪造容错数据等等，此时就需要在API中带上Stub，客户端生成Proxy实例，会把Proxy通过构造函数传给Stub，然后把Stub暴露组给用户，Stub可以决定要不要去调Proxy。
 
 Stub必须有可传入Proxy的构造函数。
 
@@ -1421,7 +1441,7 @@ com.foo.BarServiceStub // 在API旁边放一个Stub实现，它实现BarService�
 ```
 
 ```java
-package com.foo
+package com.foo;
 public class BarServiceStub implements BarService {
  
     private final BarService barService;
@@ -1462,13 +1482,13 @@ Mock是Stub的一个子集，便于服务提供方在客户端执行容错逻辑
 
 api.jar:
 
-```xml
+```sh
 com.foo.BarService
 com.foo.BarServiceMock // 在API旁边放一个Mock实现，它实现BarService接口，并有一个无参构造函数
 ```
 
 ```java
-package com.foo
+package com.foo;
 public class BarServiceMock implements BarService {
  
     public String sayHello(String name) {
@@ -1499,7 +1519,7 @@ try {
 
 #### 延迟暴露
 
-如果你的服务需要Warmup时间，比如初始化缓存，等待相关资源就位等，可以使用delay进行延迟暴露。
+如果你的服务需要warmup时间，比如初始化缓存，等待相关资源就位等，可以使用delay进行延迟暴露。
 
 延迟5秒暴露服务
 
@@ -1533,7 +1553,7 @@ try {
 
 1. 强烈建议不要在服务的实现类中有applicationContext.getBean()的调用，全部采用IoC注入的方式使用Spring的Bean。
 2. 如果实在要调getBean()，可以将Dubbo的配置放在Spring的最后加载。
-3. 如果不想依赖配置顺序，可以使用<dubbo:provider deplay=”-1” />，使Dubbo在Spring容器初始化完后，再暴露服务。
+3. 如果不想依赖配置顺序，可以使用 `<dubbo:provider deplay=”-1” />`，使Dubbo在Spring容器初始化完后，再暴露服务。
 4. 如果大量使用getBean()，相当于已经把Spring退化为工厂模式在用，可以将Dubbo的服务隔离单独的Spring容器。
 
 #### 并发控制
@@ -1580,7 +1600,7 @@ try {
 </dubbo:service>
 ```
 
-如果 `<dubbo:service>` 和 `<dubbo:reference>` 都配了actives，`<dubbo:reference>` 优先，参见：[配置的覆盖策略]()。
+如果 `<dubbo:service>` 和 `<dubbo:reference>` 都配了actives，`<dubbo:reference>` 优先，参见：[配置的覆盖策略](user-guide-configuration#配置覆盖)。
 
 #### Load Balance 均衡
 
@@ -1598,7 +1618,7 @@ try {
 
 #### 连接控制
 
-限制服务器端接受的连接不能超过10个：（以连接在Server上，所以配置在Provider上）
+限制服务器端接受的连接不能超过10个：（因为连接在Server上，所以配置在Provider上）
 
 ```xml
 <dubbo:provider protocol="dubbo" accepts="10" />
@@ -1620,7 +1640,7 @@ try {
 <dubbo:service interface="com.foo.BarService" connections="10" />
 ```
 
-如果 `<dubbo:service>`和 `<dubbo:reference>` 都配了connections，`<dubbo:reference>` 优先，参见：[配置的覆盖策略]()
+如果 `<dubbo:service>`和 `<dubbo:reference>` 都配了connections，`<dubbo:reference>` 优先，参见：[配置的覆盖策略](user-guide-configuration#配置覆盖)
 
 #### 延迟连接
 
@@ -1636,7 +1656,7 @@ try {
 
 粘滞连接用于有状态服务，尽可能让客户端总是向同一提供者发起调用，除非该提供者挂了，再连另一台。
 
-粘滞连接将自动开启延迟连接，以减少长连接数，参见：[延迟连接]()
+粘滞连接将自动开启延迟连接，以减少长连接数，参见：[延迟连接](user-guide-sample#延迟连接)
 
 #### 令牌验证
 
@@ -1684,7 +1704,7 @@ try {
 
 #### 路由规则
 
-2.2.0以上版本支持, 路由规则扩展点：[路由扩展]()
+2.2.0以上版本支持, 路由规则扩展点：[路由扩展](dev-guide-spi-reference-manual#路由扩展)
 
 向注册中心写入路由规则：(通常由监控中心或治理中心的页面完成)
 
@@ -1736,12 +1756,12 @@ registry.register(URL.valueOf("condition://0.0.0.0/com.foo.BarService?category=r
     * URL本身的字段，如：protocol, host, port 等
     * 以及URL上的所有参数，如：application, organization 等
 * 条件支持：
-    * 等号"="表示"匹配"，如：host = 10.20.153.10
-    * 不等号"!="表示"不匹配"，如：host != 10.20.153.10
+    * 等号 `=` 表示"匹配"，如：host = 10.20.153.10
+    * 不等号 `!=` 表示"不匹配"，如：host != 10.20.153.10
 * 值支持：
-    * 以逗号","分隔多个值，如：host != 10.20.153.10,10.20.153.11
-    * 以星号"*"结尾，表示通配，如：host != 10.20.*
-    * 以美元符"$"开头，表示引用消费者参数，如：host = $host
+    * 以逗号 `,` 分隔多个值，如：host != 10.20.153.10,10.20.153.11
+    * 以星号 `*` 结尾，表示通配，如：host != 10.20.*
+    * 以美元符 `$` 开头，表示引用消费者参数，如：host = $host
 
 示例：
 
@@ -1823,7 +1843,7 @@ function route(invokers) {
 
 #### 配置规则
 
-2.2.0以上版本支持
+2.2.0 以上版本支持
 
 向注册中心写入动态配置覆盖规则：(通常由监控中心或治理中心的页面完成)
 
@@ -1872,7 +1892,7 @@ registry.register(URL.valueOf("override://0.0.0.0/com.foo.BarService?category=co
     
 #### 服务降级
 
-2.2.0以上版本支持, 参见：[配置规则]()
+2.2.0以上版本支持, 参见：[配置规则](user-guide-sample#配置规则)
 
 向注册中心写入动态配置覆盖规则：(通过由监控中心或治理中心的页面完成)
 
@@ -1985,7 +2005,7 @@ ProtocolConfig.destroyAll();
     
 #### 日志适配
 
-2.2.1以上版本支持，扩展点：[日志适配扩展]()
+2.2.1以上版本支持，扩展点：[日志适配扩展](dev-guide-spi-reference-manual#日志适配扩展)
 
 缺省自动查找：
 
@@ -2000,13 +2020,13 @@ ProtocolConfig.destroyAll();
 java -Ddubbo.application.logger=log4j
 ```
 
-> dubbo.properties
+**dubbo.properties**
 
 ```
 dubbo.application.logger=log4j
 ```
 
-> dubbo.xml
+**dubbo.xml**
 
 ```xml
 <dubbo:application logger="log4j" />
@@ -2036,26 +2056,25 @@ dubbo.application.logger=log4j
 
 服务容器只是一个简单的Main方法，并加载一个简单的Spring容器，用于暴露服务。
 
-服务容器的加载内容可以扩展，内置了spring, jetty, log4j等加载，可通过Container扩展点进行扩展，参见：[Container]()
+服务容器的加载内容可以扩展，内置了spring, jetty, log4j等加载，可通过Container扩展点进行扩展，参见：[Container](dev-guide-spi-reference-manual#容器扩展)。配置配在java命令-D参数或者dubbo.properties中
 
 ##### Spring Container
 
 * 自动加载 META-INF/spring 目录下的所有 Spring 配置。
-* 配置：(配在java命令-D参数或者dubbo.properties中)
-dubbo.spring.config=classpath*:META-INF/spring/*.xml ----配置spring配置加载位置
+* 配置spring配置加载位置：`dubbo.spring.config=classpath*:META-INF/spring/*.xml`
 
 ##### Jetty Container
 
 * 启动一个内嵌Jetty，用于汇报状态。
-* 配置：(配在java命令-D参数或者dubbo.properties中)
+* 配置：
     * dubbo.jetty.port=8080 ----配置jetty启动端口
     * dubbo.jetty.directory=/foo/bar ----配置可通过jetty直接访问的目录，用于存放静态文件
     * dubbo.jetty.page=log,status,system ----配置显示的页面，缺省加载所有页面
-    
+        
 ##### Log4j Container
 
 * 自动配置log4j的配置，在多进程启动时，自动给日志文件按进程分目录。
-* 配置：(配在java命令-D参数或者dubbo.properties中)
+* 配置：
     * dubbo.log4j.file=/foo/bar.log ----配置日志文件路径
     * dubbo.log4j.level=WARN ----配置日志级别
     * dubbo.log4j.subdirectory=20880 ----配置日志子目录，用于多进程启动，避免冲突
@@ -2081,7 +2100,8 @@ java com.alibaba.dubbo.container.Main -Ddubbo.container=spring,jetty,log4j
 ```
 
 或：(通过classpath下的dubbo.properties配置传入要加载的容器)
-> dubbo.properties
+
+**dubbo.properties**
 
 ```
 dubbo.container=spring,jetty,log4j
@@ -2100,7 +2120,6 @@ ReferenceConfig<XxxService> reference = new ReferenceConfig<XxxService>();
 reference.setInterface(XxxService.class);
 reference.setVersion("1.0.0");
 ......
- 
  
 ReferenceConfigCache cache = ReferenceConfigCache.getCache();
 XxxService xxxService = cache.get(reference); // cache.get方法中会Cache Reference对象，并且调用ReferenceConfig.get方法启动ReferenceConfig
