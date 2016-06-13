@@ -332,7 +332,7 @@ Zookeeper集群配置：
     
     或：
     
-    > dubbo.properties
+    **dubbo.properties**
     
     ```sh
     dubbo.monitor.address=127.0.0.1:7070
