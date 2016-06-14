@@ -2,7 +2,7 @@
 
 ### 源码构建
 
-可以直接 https://github.com/alibaba/dubbo 直接浏览源代码。
+可以直接在 https://github.com/alibaba/dubbo 上浏览源代码。
 
 #### 代码签出
 
@@ -45,7 +45,7 @@ mvn install -Dmaven.test.skip
 
 #### IDE 支持
 
-使用以下命令来生成 IDE 的工程
+##### 使用以下命令来生成 IDE 的工程
 
 eclipse:
 
@@ -61,7 +61,9 @@ mvn idea:idea
 
 在 eclipse 中导入
 
-首先，需要在 eclipse 中配置 maven 仓库。通过 Preferences -> Java -> Build Path -> Classpath 定义 M2_REPO 的 classpath 变量指向本地的 maven 仓库 (UNIX 下的路径是 ${HOME}/.m2/repository, Windows 下的路径是 C:\Documents and Settings\<user>\.m2\repository)
+首先，需要在 eclipse 中配置 maven 仓库。通过 Preferences -> Java -> Build Path -> Classpath 定义 M2_REPO 的 classpath 变量指向本地的 maven 仓库 
+
+> UNIX 下的路径是 ${HOME}/.m2/repository, Windows 下的路径是 C:\Documents and Settings\<user>\.m2\repository
 
 也可以通过以下的 maven 命令配置：
 
@@ -69,7 +71,7 @@ mvn idea:idea
 mvn eclipse:configure-workspace -Declipse.workspace=/path/to/the/workspace/
 ```
 
-构建源代码 jar 包
+##### 构建源代码 jar 包
 
 通过以下命令以构建 Dubbo 的源代码 jar 包，方便用来调试 Dubbo 源代码
 
