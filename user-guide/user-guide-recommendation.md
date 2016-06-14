@@ -7,9 +7,9 @@
 原因如下：
 
 * 作服务的提供者，比服务使用方更清楚服务性能参数，如调用的超时时间，合理的重试次数，等等
-* 在Provider配置后，Consumer不配置则会使用Provider的配置值，即Provider配置可以作为Consumer的缺省值。否则，Consumer会使用Consumer端的全局设置，这对于Provider不可控的，并且往往是不合理的。PS: 配置的覆盖规则：1) 方法级配置别优于接口级别，即小Scope优先 2) Consumer端配置 优于 Provider 配置 优于全局配置，最后是Dubbo Hard Code的配置值（见配置文档）
+* 在Provider配置后，Consumer不配置则会使用Provider的配置值，即Provider配置可以作为Consumer的缺省值。否则，Consumer会使用Consumer端的全局设置，这对于Provider不可控的，并且往往是不合理的。
 
-配置的覆盖规则详见： [Dubbo配置参考手册]()
+PS: 配置的覆盖规则：1) 方法级配置别优于接口级别，即小Scope优先 2) Consumer端配置 优于 Provider 配置 优于全局配置，最后是Dubbo Hard Code的配置值（见[Dubbo配置参考手册](user-guide-configuration-ref#配置参考手册)）
 
 Provider上尽量多配置Consumer端的属性，让Provider实现者一开始就思考Provider服务特点、服务质量的问题。
 
@@ -28,13 +28,13 @@ Provider上尽量多配置Consumer端的属性，让Provider实现者一开始�
 
 在Provider可以配置的Consumer端属性有：
 
-0. timeout，方法调用超时
-0. retries，失败重试次数，缺省是2（表示加上第一次调用，会调用3次）
-0. loadbalance，负载均衡算法（有多个Provider时，如何挑选Provider调用），缺省是随机（random）。还可以有轮询(roundrobin)、最不活跃优先（leastactive，指从Consumer端并发调用最好的Provider，可以减少的反应慢的Provider的调用，因为反应更容易累积并发的调用）
-0. actives，消费者端，最大并发调用限制，即当Consumer对一个服务的并发调用到上限后，新调用会Wait直到超时。
+0. `timeout` 方法调用超时
+0. `retries` 失败重试次数，缺省是2（表示加上第一次调用，会调用3次）
+0. `loadbalance` 负载均衡算法（有多个Provider时，如何挑选Provider调用），缺省是随机（random）。还可以有轮询(roundrobin)、最不活跃优先（leastactive，指从Consumer端并发调用最好的Provider，可以减少的反应慢的Provider的调用，因为反应更容易累积并发的调用）
+0. `actives` 消费者端，最大并发调用限制，即当Consumer对一个服务的并发调用到上限后，新调用会Wait直到超时。
 在方法上配置（dubbo:method ）则并发限制针对方法，在接口上配置（dubbo:service），则并发限制针对服务。
 
-详细配置说明参见：[Dubbo配置参考手册]()
+详细配置说明参见：[Dubbo配置参考手册](user-guide-configuration-ref#配置参考手册)
 
 #### Provider上配置合理的Provider端属性
 
@@ -49,8 +49,8 @@ Provider上尽量多配置Consumer端的属性，让Provider实现者一开始�
 
 Provider上可以配置的Provider端属性有：
 
-0. threads，服务线程池大小
-0. executes，一个服务提供者并行执行请求上限，即当Provider对一个服务的并发调用到上限后，新调用会Wait（Consumer可能到超时）。在方法上配置（dubbo:method ）则并发限制针对方法，在接口上配置（dubbo:service），则并发限制针对服务。
+0. `threads` 服务线程池大小
+0. `executes` 一个服务提供者并行执行请求上限，即当Provider对一个服务的并发调用到上限后，新调用会Wait（Consumer可能到超时）。在方法上配置（dubbo:method ）则并发限制针对方法，在接口上配置（dubbo:service），则并发限制针对服务。
 
 #### 配置上管理信息
 
@@ -58,19 +58,19 @@ Provider上可以配置的Provider端属性有：
 
 示例：
 
-> 应用配置负责人、组织
+**应用配置负责人、组织**
 
 ```xml
 <dubbo:application owner=”ding.lid,william.liangf” organization=”intl” />
 ```
 
-> service配置负责人
+**service配置负责人**
 
 ```xml
 <dubbo:service owner=”ding.lid,william.liangf” />
 ```
 
-> reference配置负责人
+**reference配置负责人**
 
 ```xml
 <dubbo:reference owner=”ding.lid,william.liangf” />
@@ -82,7 +82,7 @@ dubbo:service、dubbo:reference没有配置负责人，则使用dubbo:applicatio
 
 配置方法如下：
 
-> 提供者列表缓存文件
+**提供者列表缓存文件**
 
 ```xml
 <dubbo:registry file=”${user.home}/output/dubbo.cache” />
@@ -102,19 +102,19 @@ dubbo:service、dubbo:reference没有配置负责人，则使用dubbo:applicatio
 
 #### 监控配置
 
-1. 使用固定端口暴露服务，而不要使用随机端口
+0. 使用固定端口暴露服务，而不要使用随机端口
 
     这样在注册中心推送有延迟的情况下，消费者通过缓存列表也能调用到原地址，保证调用成功。
 
-3. 使用Dragoon的http监控项监控注册中心上服务提供方
+0. 使用Dragoon的http监控项监控注册中心上服务提供方
 
     Dragoon监控服务在注册中心上的状态：http://dubbo-reg1.hst.xyi.cn.alidc.net:8080/status/com.alibaba.morgan.member.MemberService:1.0.5 确保注册中心上有该服务的存在。
 
-4. 服务提供方，使用Dragoon的telnet或shell监控项
+0. 服务提供方，使用Dragoon的telnet或shell监控项
 
-    监控服务提供者端口状态：echo status | nc --i 1 20880 | grep OK | wc --l，其中的20880为服务端口
+    监控服务提供者端口状态：`echo status | nc -i 1 20880 | grep OK | wc -l`，其中的20880为服务端口
 
-5. 服务消费方，通过将服务强制转型为EchoService，并调用$echo()测试该服务的提供者是可用
+0. 服务消费方，通过将服务强制转型为EchoService，并调用$echo()测试该服务的提供者是可用
 
     如 `assertEqauls(“OK”, ((EchoService)memberService).$echo(“OK”));`
     
@@ -122,7 +122,7 @@ dubbo:service、dubbo:reference没有配置负责人，则使用dubbo:applicatio
 
 Dubbo2中所有的配置项都可以Spring配置中，并且可以针对单个服务配置。
 
-如完全不配置使用Dubbo缺省值，参见 [Dubbo配置参考手册]() 中的说明。
+如完全不配置使用Dubbo缺省值，参见 [Dubbo配置参考手册](user-guide-configuration-ref#配置参考手册) 中的说明。
 
 在Dubbo1中需要在dubbo.properties文件中的配置项，Dubbo2中配置示例如下：
 
@@ -131,14 +131,14 @@ Dubbo2中所有的配置项都可以Spring配置中，并且可以针对单个�
     ```xml
     <dubbo:application name="myalibaba" >
     ```
-    对应dubbo.properties中的Key名dubbo.application.name
+    对应dubbo.properties中的Key名`dubbo.application.name`
     
 0. 注册中心地址
     
     ```xml
     <dubbo:registry address="11.22.33.44:9090" >
     ```
-    对应dubbo.properties中的Key名dubbo.registry.address
+    对应dubbo.properties中的Key名`dubbo.registry.address`
     
 0. 调用超时
 
@@ -146,7 +146,7 @@ Dubbo2中所有的配置项都可以Spring配置中，并且可以针对单个�
 
     其它的参数（retries、loadbalance、actives等）的覆盖策略也一样。
 
-    > 提供者端特定方法的配置
+    **提供者端特定方法的配置**
     
     ```xml 
 <dubbo:service interface="com.alibaba.xxx.XxxService" >
@@ -154,33 +154,33 @@ Dubbo2中所有的配置项都可以Spring配置中，并且可以针对单个�
 </dubbo:service>
     ```
     
-    > 提供者端特定接口的配置
+    **提供者端特定接口的配置**
     
     ```xml
     <dubbo:service interface="com.alibaba.xxx.XxxService" timeout="200" />
     ```
     
-    timeout可以在多处设置，配置项及覆盖规则详见： [Dubbo配置参考手册]()
+    timeout可以在多处设置，配置项及覆盖规则详见： [Dubbo配置参考手册](user-guide-configuration-ref#配置参考手册)
 
-    全局配置项值，对应dubbo.properties中的Key名dubbo.service.invoke.timeout
+    全局配置项值，对应dubbo.properties中的Key名`dubbo.service.invoke.timeout`
     
 0. 服务提供者协议、服务的监听端口
 
     ```xml
 <dubbo:protocol name="dubbo" port="20880" />
 ```
-    对应dubbo.properties中的Key名dubbo.service.protocol、dubbo.service.server.port
+    对应dubbo.properties中的Key名`dubbo.service.protocol、dubbo.service.server.port`
     
 0. 服务线程池大小
 
     ```xml
     <dubbo:protocol threads="100" />
     ```
-    对应 dubbo.properties 中的 Key 名dubbo.service.max.thread.threads.size
+    对应 dubbo.properties 中的Key名`dubbo.service.max.thread.threads.size`
     
 0. 消费者启动时，没有提供者是否抛异常Fast-Fail
 
     ```xml
     <dubbo:reference interface="com.alibaba.xxx.XxxService" check="false" />
     ```
-    对应 dubbo.properties 中的Key 名alibaba.intl.commons.dubbo.service.allow.no.provider
+    对应 dubbo.properties 中的Key名`alibaba.intl.commons.dubbo.service.allow.no.provider`
