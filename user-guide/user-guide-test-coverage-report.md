@@ -4,22 +4,22 @@
 
 统计于 2012-02-03 (2.0.12)
 
-> code quality 1
+#### code quality 1
 
 [[/user-guide/images/code-quality1.jpg]]
 
-> code quality 2
+##### code quality 2
 
 [[/user-guide/images/code-quality2.jpg]]
 
-> code coverage
+#### code coverage
 
 [[/user-guide/images/code-coverage.jpg]]
 
-> code tendency
+#### code tendency
 
 [[/user-guide/images/code-tendency.jpg]]
 
-> code dependency
+#### code dependency
 
 [[/user-guide/images/code-dependency.jpg]]
