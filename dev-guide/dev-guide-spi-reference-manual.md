@@ -2,6 +2,9 @@
 
 ### SPI参考手册
 
+> **SPI使用范围**
+扩展接口仅用于系统集成，或Contributor扩展功能插件。
+
 * [协议扩展](#协议扩展)
 * [调用拦截扩展](#调用拦截扩展)
 * [引用监听扩展](#引用监听扩展)
@@ -29,8 +32,6 @@
 * [验证扩展](#验证扩展)
 * [日志适配扩展](#日志适配扩展)
 
-> **SPI使用范围**
-扩展接口仅用于系统集成，或Contributor扩展功能插件。
 
 #### 协议扩展
 
@@ -40,23 +41,22 @@ RPC协议扩展，封装远程调用细节。
 
 契约：
 
-* 当用户调用refer()所返回的Invoker对象的invoke()方法时，协议需相应执行同URL远端export()传入的Invoker对象的invoke()方法。
-* 其中，refer()返回的Invoker由协议实现，协议通常需要在此Invoker中发送远程请求，export()传入的Invoker由框架实现并传入，协议不需要关心。
+* 当用户调用 `refer()` 所返回的 `Invoker` 对象的 `invoke()` 方法时，协议需相应执行同 URL 远端 `export()` 传入的 `Invoker` 对象的 `invoke()` 方法。
+* 其中，`refer()` 返回的 `Invoker` 由协议实现，协议通常需要在此 `Invoker` 中发送远程请求，`export()` 传入的 `Invoker` 由框架实现并传入，协议不需要关心。
 
 注意：
 
-* 协议不关心业务接口的透明代理，以Invoker为中心，由外层将Invoker转换为业务接口。
-* 协议不一定要是TCP网络通讯，比如通过共享文件，IPC进程间通讯等。
+* 协议不关心业务接口的透明代理，以 `Invoker` 为中心，由外层将 `Invoker` 转换为业务接口。
+* 协议不一定要是 TCP 网络通讯，比如通过共享文件，IPC 进程间通讯等。
 
 ##### 2. 扩展接口：
 
-* com.alibaba.dubbo.rpc.Protocol
-* com.alibaba.dubbo.rpc.Exporter
-* com.alibaba.dubbo.rpc.Invoker
+* `com.alibaba.dubbo.rpc.Protocol`
+* `com.alibaba.dubbo.rpc.Exporter`
+* `com.alibaba.dubbo.rpc.Invoker`
 
 ```java
 public interface Protocol {
- 
     /**
      * 暴露远程服务：<br>
      * 1. 协议在接收请求时，应记录请求来源方地址信息：RpcContext.getContext().setRemoteAddress();<br>
@@ -97,15 +97,15 @@ public interface Protocol {
 
 ##### 4. 已知扩展：
 
-* com.alibaba.dubbo.rpc.injvm.InjvmProtocol
-* com.alibaba.dubbo.rpc.dubbo.DubboProtocol
-* com.alibaba.dubbo.rpc.rmi.RmiProtocol
-* com.alibaba.dubbo.rpc.http.HttpProtocol
-* com.alibaba.dubbo.rpc.http.hessian.HessianProtocol
+* `com.alibaba.dubbo.rpc.injvm.InjvmProtocol`
+* `com.alibaba.dubbo.rpc.dubbo.DubboProtocol`
+* `com.alibaba.dubbo.rpc.rmi.RmiProtocol`
+* `com.alibaba.dubbo.rpc.http.HttpProtocol`
+* `com.alibaba.dubbo.rpc.http.hessian.HessianProtocol`
 
 ##### 5. 扩展示例：
 
-> Maven项目结构
+Maven项目结构
 
 ```
 
@@ -123,7 +123,7 @@ src
                 |-com.alibaba.dubbo.rpc.Protocol (纯文本文件，内容为：xxx=com.xxx.XxxProtocol)
 ```
 
-> XxxProtocol.java
+XxxProtocol.java
 
 ```java
 package com.xxx;
@@ -140,7 +140,7 @@ public class XxxProtocol implements Protocol {
 }
 ```
 
-> XxxExporter.java
+XxxExporter.java
 
 ```java
 package com.xxx;
@@ -159,7 +159,7 @@ public class XxxExporter<T> extends AbstractExporter<T> {
 }
 ```
 
-> XxxInvoker.java
+XxxInvoker.java
 
 ```java
 package com.xxx;
@@ -176,7 +176,7 @@ public class XxxInvoker<T> extends AbstractInvoker<T> {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.rpc.Protocol
+META-INF/dubbo/com.alibaba.dubbo.rpc.Protocol
 
 ```
 xxx=com.xxx.XxxProtocol
@@ -186,18 +186,18 @@ xxx=com.xxx.XxxProtocol
 
 ##### 1. 扩展说明
 
-服务提供方和服务消费方调用过程拦截，Dubbo本身的大多功能均基于此扩展点实现，每次远程方法执行，该拦截都会被执行，请注意对性能的影响。
+服务提供方和服务消费方调用过程拦截，Dubbo 本身的大多功能均基于此扩展点实现，每次远程方法执行，该拦截都会被执行，请注意对性能的影响。
 
 约定：
 
-* 用户自定义filter默认在内置filter之后。
-* 特殊值default，表示缺省扩展点插入的位置。比如：filter="xxx,default,yyy"，表示xxx在缺省filter之前，yyy在缺省filter之后。
-* 特殊符号-，表示剔除。比如：filter="-foo1"，剔除添加缺省扩展点foo1。比如：filter="-default"，剔除添加所有缺省扩展点。
-* provider和service同时配置的filter时，累加所有filter，而不是覆盖。比如：`<dubbo:provider filter="xxx,yyy"/>` 和 `<dubbo:service filter="aaa,bbb" />`，则xxx,yyy,aaa,bbb均会生效。如果要覆盖，需配置：`<dubbo:service filter="-xxx,-yyy,aaa,bbb" />`
+* 用户自定义 filter 默认在内置 filter 之后。
+* 特殊值 `default`，表示缺省扩展点插入的位置。比如：`filter="xxx,default,yyy"`，表示 `xxx` 在缺省 filter 之前，`yyy` 在缺省 filter 之后。
+* 特殊符号 `-`，表示剔除。比如：`filter="-foo1"`，剔除添加缺省扩展点 `foo1`。比如：`filter="-default"`，剔除添加所有缺省扩展点。
+* provider 和 service 同时配置的 filter 时，累加所有 filter，而不是覆盖。比如：`<dubbo:provider filter="xxx,yyy"/>` 和 `<dubbo:service filter="aaa,bbb" />`，则 `xxx`,`yyy`,`aaa`,`bbb` 均会生效。如果要覆盖，需配置：`<dubbo:service filter="-xxx,-yyy,aaa,bbb" />`
 
 ##### 2. 扩展接口
 
-com.alibaba.dubbo.rpc.Filter
+`com.alibaba.dubbo.rpc.Filter`
 
 ##### 3. 扩展配置
 
@@ -210,23 +210,23 @@ com.alibaba.dubbo.rpc.Filter
 
 ##### 4. 已知扩展
 
-* com.alibaba.dubbo.rpc.filter.EchoFilter
-* com.alibaba.dubbo.rpc.filter.GenericFilter
-* com.alibaba.dubbo.rpc.filter.GenericImplFilter
-* com.alibaba.dubbo.rpc.filter.TokenFilter
-* com.alibaba.dubbo.rpc.filter.AccessLogFilter
-* com.alibaba.dubbo.rpc.filter.CountFilter
-* com.alibaba.dubbo.rpc.filter.ActiveLimitFilter
-* com.alibaba.dubbo.rpc.filter.ClassLoaderFilter
-* com.alibaba.dubbo.rpc.filter.ContextFilter
-* com.alibaba.dubbo.rpc.filter.ConsumerContextFilter
-* com.alibaba.dubbo.rpc.filter.ExceptionFilter
-* com.alibaba.dubbo.rpc.filter.ExecuteLimitFilter
-* com.alibaba.dubbo.rpc.filter.DeprecatedFilter
+* `com.alibaba.dubbo.rpc.filter.EchoFilter`
+* `com.alibaba.dubbo.rpc.filter.GenericFilter`
+* `com.alibaba.dubbo.rpc.filter.GenericImplFilter`
+* `com.alibaba.dubbo.rpc.filter.TokenFilter`
+* `com.alibaba.dubbo.rpc.filter.AccessLogFilter`
+* `com.alibaba.dubbo.rpc.filter.CountFilter`
+* `com.alibaba.dubbo.rpc.filter.ActiveLimitFilter`
+* `com.alibaba.dubbo.rpc.filter.ClassLoaderFilter`
+* `com.alibaba.dubbo.rpc.filter.ContextFilter`
+* `com.alibaba.dubbo.rpc.filter.ConsumerContextFilter`
+* `com.alibaba.dubbo.rpc.filter.ExceptionFilter`
+* `com.alibaba.dubbo.rpc.filter.ExecuteLimitFilter`
+* `com.alibaba.dubbo.rpc.filter.DeprecatedFilter`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -241,7 +241,7 @@ src
                 |-com.alibaba.dubbo.rpc.Filter (纯文本文件，内容为：xxx=com.xxx.XxxFilter)
 ```
 
-> XxxFilter.java
+XxxFilter.java
 
 ```java
 package com.xxx;
@@ -263,7 +263,7 @@ public class XxxFilter implements Filter {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.rpc.Filter
+META-INF/dubbo/com.alibaba.dubbo.rpc.Filter
 
 ```
 xxx=com.xxx.XxxFilter
@@ -277,7 +277,7 @@ xxx=com.xxx.XxxFilter
 
 ##### 2.  扩展接口
 
-com.alibaba.dubbo.rpc.InvokerListener
+`com.alibaba.dubbo.rpc.InvokerListener`
 
 ##### 3. 扩展配置
 
@@ -288,12 +288,11 @@ com.alibaba.dubbo.rpc.InvokerListener
 
 ##### 4. 已知扩展
 
-
-com.alibaba.dubbo.rpc.listener.DeprecatedInvokerListener
+`com.alibaba.dubbo.rpc.listener.DeprecatedInvokerListener`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -308,7 +307,7 @@ src
                 |-com.alibaba.dubbo.rpc.InvokerListener (纯文本文件，内容为：xxx=com.xxx.XxxInvokerListener)
 ```
 
-> XxxInvokerListener.java
+XxxInvokerListener.java
 
 ```java
 package com.xxx;
@@ -328,7 +327,7 @@ public class XxxInvokerListener implements InvokerListener {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.rpc.InvokerListener
+META-INF/dubbo/com.alibaba.dubbo.rpc.InvokerListener
 
 ```
 xxx=com.xxx.XxxInvokerListener
@@ -342,7 +341,7 @@ xxx=com.xxx.XxxInvokerListener
 
 ##### 2. 扩展接口
 
-com.alibaba.dubbo.rpc.ExporterListener
+`com.alibaba.dubbo.rpc.ExporterListener`
 
 ##### 3. 扩展配置
 
@@ -353,14 +352,13 @@ com.alibaba.dubbo.rpc.ExporterListener
 
 ##### 4. 已知扩展
 
-com.alibaba.dubbo.registry.directory.RegistryExporterListener
+`com.alibaba.dubbo.registry.directory.RegistryExporterListener`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
-
 src
  |-main
     |-java
@@ -373,7 +371,7 @@ src
                 |-com.alibaba.dubbo.rpc.ExporterListener (纯文本文件，内容为：xxx=com.xxx.XxxExporterListener)
 ```
 
-> XxxExporterListener.java
+XxxExporterListener.java
 
 ```java
 package com.xxx;
@@ -393,7 +391,7 @@ public class XxxExporterListener implements ExporterListener {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.rpc.ExporterListener
+META-INF/dubbo/com.alibaba.dubbo.rpc.ExporterListener
 
 ```
 xxx=com.xxx.XxxExporterListener
@@ -407,7 +405,7 @@ xxx=com.xxx.XxxExporterListener
 
 ##### 2. 扩展接口
 
-com.alibaba.dubbo.rpc.cluster.Cluster
+`com.alibaba.dubbo.rpc.cluster.Cluster`
 
 ##### 3. 扩展配置
 
@@ -418,16 +416,16 @@ com.alibaba.dubbo.rpc.cluster.Cluster
 
 ##### 4. 已知扩展
 
-* com.alibaba.dubbo.rpc.cluster.support.FailoverCluster
-* com.alibaba.dubbo.rpc.cluster.support.FailfastCluster
-* com.alibaba.dubbo.rpc.cluster.support.FailsafeCluster
-* com.alibaba.dubbo.rpc.cluster.support.FailbackCluster
-* com.alibaba.dubbo.rpc.cluster.support.ForkingCluster
-* com.alibaba.dubbo.rpc.cluster.support.AvailableCluster
+* `com.alibaba.dubbo.rpc.cluster.support.FailoverCluster`
+* `com.alibaba.dubbo.rpc.cluster.support.FailfastCluster`
+* `com.alibaba.dubbo.rpc.cluster.support.FailsafeCluster`
+* `com.alibaba.dubbo.rpc.cluster.support.FailbackCluster`
+* `com.alibaba.dubbo.rpc.cluster.support.ForkingCluster`
+* `com.alibaba.dubbo.rpc.cluster.support.AvailableCluster`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -442,7 +440,7 @@ src
                 |-com.alibaba.dubbo.rpc.cluster.Cluster (纯文本文件，内容为：xxx=com.xxx.XxxCluster)
 ```
 
-> XxxCluster.java
+XxxCluster.java
 
 ```java
 package com.xxx;
@@ -456,7 +454,6 @@ import com.alibaba.dubbo.rpc.Invocation;
 import com.alibaba.dubbo.rpc.Result;
 import com.alibaba.dubbo.rpc.RpcException;
  
- 
 public class XxxCluster implements Cluster {
     public <T> Invoker<T> merge(Directory<T> directory) throws RpcException {
         return new AbstractClusterInvoker<T>(directory) {
@@ -468,7 +465,7 @@ public class XxxCluster implements Cluster {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.rpc.cluster.Cluster
+META-INF/dubbo/com.alibaba.dubbo.rpc.cluster.Cluster
 
 ```
 xxx=com.xxx.XxxCluster
@@ -482,8 +479,8 @@ xxx=com.xxx.XxxCluster
 
 ##### 2. 扩展接口
 
-* com.alibaba.dubbo.rpc.cluster.RouterFactory
-* com.alibaba.dubbo.rpc.cluster.Router
+* `com.alibaba.dubbo.rpc.cluster.RouterFactory`
+* `com.alibaba.dubbo.rpc.cluster.Router`
 
 ##### 3. 扩展配置
 
@@ -494,12 +491,12 @@ xxx=com.xxx.XxxCluster
 
 ##### 4. 已知扩展
 
-* com.alibaba.dubbo.rpc.cluster.router.ScriptRouterFactory
-* com.alibaba.dubbo.rpc.cluster.router.FileRouterFactory
+* `com.alibaba.dubbo.rpc.cluster.router.ScriptRouterFactory`
+* `com.alibaba.dubbo.rpc.cluster.router.FileRouterFactory`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -525,7 +522,6 @@ import com.alibaba.dubbo.rpc.Invoker;
 import com.alibaba.dubbo.rpc.Invocation;
 import com.alibaba.dubbo.rpc.RpcException;
  
- 
 public class XxxRouterFactory implements RouterFactory {
     public <T> List<Invoker<T>> select(List<Invoker<T>> invokers, Invocation invocation) throws RpcException {
         // ...
@@ -533,7 +529,7 @@ public class XxxRouterFactory implements RouterFactory {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.rpc.cluster.RouterFactory
+META-INF/dubbo/com.alibaba.dubbo.rpc.cluster.RouterFactory
 
 ```
 xxx=com.xxx.XxxRouterFactory
@@ -547,7 +543,7 @@ xxx=com.xxx.XxxRouterFactory
 
 ##### 2. 扩展接口
 
-com.alibaba.dubbo.rpc.cluster.LoadBalance
+`com.alibaba.dubbo.rpc.cluster.LoadBalance`
 
 ##### 3. 扩展配置
 
@@ -558,13 +554,13 @@ com.alibaba.dubbo.rpc.cluster.LoadBalance
 
 ##### 4. 已知扩展
 
-* com.alibaba.dubbo.rpc.cluster.loadbalance.RandomLoadBalance
-* com.alibaba.dubbo.rpc.cluster.loadbalance.RoundRobinLoadBalance
-* com.alibaba.dubbo.rpc.cluster.loadbalance.LeastActiveLoadBalance
+* `com.alibaba.dubbo.rpc.cluster.loadbalance.RandomLoadBalance`
+* `com.alibaba.dubbo.rpc.cluster.loadbalance.RoundRobinLoadBalance`
+* `com.alibaba.dubbo.rpc.cluster.loadbalance.LeastActiveLoadBalance`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -579,7 +575,7 @@ src
                 |-com.alibaba.dubbo.rpc.cluster.LoadBalance (纯文本文件，内容为：xxx=com.xxx.XxxLoadBalance)
 ```
 
-> XxxLoadBalance.java
+XxxLoadBalance.java
 
 ```java
 package com.xxx;
@@ -587,8 +583,7 @@ package com.xxx;
 import com.alibaba.dubbo.rpc.cluster.LoadBalance;
 import com.alibaba.dubbo.rpc.Invoker;
 import com.alibaba.dubbo.rpc.Invocation;
-import com.alibaba.dubbo.rpc.RpcException;
- 
+import com.alibaba.dubbo.rpc.RpcException; 
  
 public class XxxLoadBalance implements LoadBalance {
     public <T> Invoker<T> select(List<Invoker<T>> invokers, Invocation invocation) throws RpcException {
@@ -597,9 +592,11 @@ public class XxxLoadBalance implements LoadBalance {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.rpc.cluster.LoadBalance
+META-INF/dubbo/com.alibaba.dubbo.rpc.cluster.LoadBalance
 
+```
 xxx=com.xxx.XxxLoadBalance
+```
 
 #### 合并结果扩展
 
@@ -609,7 +606,7 @@ xxx=com.xxx.XxxLoadBalance
 
 ##### 2. 扩展接口
 
-com.alibaba.dubbo.rpc.cluster.Merger
+`com.alibaba.dubbo.rpc.cluster.Merger`
 
 ##### 3. 扩展配置
 
@@ -619,14 +616,14 @@ com.alibaba.dubbo.rpc.cluster.Merger
 
 ##### 4. 已知扩展
 
-* com.alibaba.dubbo.rpc.cluster.merger.ArrayMerger
-* com.alibaba.dubbo.rpc.cluster.merger.ListMerger
-* com.alibaba.dubbo.rpc.cluster.merger.SetMerger
-* com.alibaba.dubbo.rpc.cluster.merger.MapMerger
+* `com.alibaba.dubbo.rpc.cluster.merger.ArrayMerger`
+* `com.alibaba.dubbo.rpc.cluster.merger.ListMerger`
+* `com.alibaba.dubbo.rpc.cluster.merger.SetMerger`
+* `com.alibaba.dubbo.rpc.cluster.merger.MapMerger`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -641,7 +638,7 @@ src
                 |-com.alibaba.dubbo.rpc.cluster.Merger (纯文本文件，内容为：xxx=com.xxx.XxxMerger)
 ```
 
-> XxxMerger.java
+XxxMerger.java
 
 ```java
 package com.xxx;
@@ -655,9 +652,11 @@ public class XxxMerger<T> implements Merger<T> {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.rpc.cluster.Merger
+META-INF/dubbo/com.alibaba.dubbo.rpc.cluster.Merger
 
+```
 xxx=com.xxx.XxxMerger
+```
 
 #### 注册中心扩展
 
@@ -667,8 +666,8 @@ xxx=com.xxx.XxxMerger
 
 ##### 2. 扩展接口
 
-* com.alibaba.dubbo.registry.RegistryFactory
-* com.alibaba.dubbo.registry.Registry
+* `com.alibaba.dubbo.registry.RegistryFactory`
+* `com.alibaba.dubbo.registry.Registry`
 
 ##### 3. 扩展配置
 
@@ -680,11 +679,10 @@ xxx=com.xxx.XxxMerger
 
 ##### 4. 扩展契约
 
-> RegistryFactory.java
+RegistryFactory.java
 
 ```java
 public interface RegistryFactory {
- 
     /**
      * 连接注册中心.
      * 
@@ -699,16 +697,14 @@ public interface RegistryFactory {
      * @param url 注册中心地址，不允许为空
      * @return 注册中心引用，总不返回空
      */
-    Registry getRegistry(URL url);
- 
+    Registry getRegistry(URL url); 
 }
 ```
 
-> RegistryService.java
+RegistryService.java
 
 ```java
-public interface RegistryService { // Registry extends RegistryService
- 
+public interface RegistryService { // Registry extends RegistryService 
     /**
      * 注册服务.
      * 
@@ -775,11 +771,10 @@ public interface RegistryService { // Registry extends RegistryService
 }
 ```
 
-> NotifyListener.java
+NotifyListener.java
 
 ```java
-public interface NotifyListener {
- 
+public interface NotifyListener { 
     /**
      * 当收到服务变更通知时触发。
      * 
@@ -799,11 +794,11 @@ public interface NotifyListener {
 
 ##### 5. 已知扩展
 
-com.alibaba.dubbo.registry.support.dubbo.DubboRegistryFactory
+`com.alibaba.dubbo.registry.support.dubbo.DubboRegistryFactory`
 
 ##### 6. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -819,7 +814,7 @@ src
                 |-com.alibaba.dubbo.registry.RegistryFactory (纯文本文件，内容为：xxx=com.xxx.XxxRegistryFactory)
 ```
 
-> XxxRegistryFactory.java
+XxxRegistryFactory.java
 
 ```java
 package com.xxx;
@@ -828,7 +823,6 @@ import com.alibaba.dubbo.registry.RegistryFactory;
 import com.alibaba.dubbo.registry.Registry;
 import com.alibaba.dubbo.common.URL;
  
- 
 public class XxxRegistryFactory implements RegistryFactory {
     public Registry getRegistry(URL url) {
         return new XxxRegistry(url);
@@ -836,7 +830,7 @@ public class XxxRegistryFactory implements RegistryFactory {
 }
 ```
 
-> XxxRegistry.java
+XxxRegistry.java
 
 ```java
 package com.xxx;
@@ -844,7 +838,6 @@ package com.xxx;
 import com.alibaba.dubbo.registry.Registry;
 import com.alibaba.dubbo.registry.NotifyListener;
 import com.alibaba.dubbo.common.URL;
- 
  
 public class XxxRegistry implements Registry {
     public void register(URL url) {
@@ -862,7 +855,7 @@ public class XxxRegistry implements Registry {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.registry.RegistryFactory
+META-INF/dubbo/com.alibaba.dubbo.registry.RegistryFactory
 
 ```
 xxx=com.xxx.XxxRegistryFactory
@@ -876,8 +869,8 @@ xxx=com.xxx.XxxRegistryFactory
 
 ##### 2. 扩展接口
 
-* com.alibaba.dubbo.monitor.MonitorFactory
-* com.alibaba.dubbo.monitor.Monitor
+* `com.alibaba.dubbo.monitor.MonitorFactory`
+* `com.alibaba.dubbo.monitor.Monitor`
 
 ##### 3. 扩展配置
 
@@ -891,7 +884,7 @@ com.alibaba.dubbo.monitor.support.dubbo.DubboMonitorFactory
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -907,7 +900,7 @@ src
                 |-com.alibaba.dubbo.monitor.MonitorFactory (纯文本文件，内容为：xxx=com.xxx.XxxMonitorFactory)
 ```
 
-> XxxMonitorFactory.java
+XxxMonitorFactory.java
 
 ```java
 package com.xxx;
@@ -916,7 +909,6 @@ import com.alibaba.dubbo.monitor.MonitorFactory;
 import com.alibaba.dubbo.monitor.Monitor;
 import com.alibaba.dubbo.common.URL;
  
- 
 public class XxxMonitorFactory implements MonitorFactory {
     public Monitor getMonitor(URL url) {
         return new XxxMonitor(url);
@@ -924,13 +916,12 @@ public class XxxMonitorFactory implements MonitorFactory {
 }
 ```
 
-> XxxMonitor.java
+XxxMonitor.java
 
 ```java
 package com.xxx;
  
 import com.alibaba.dubbo.monitor.Monitor;
- 
  
 public class XxxMonitor implements Monitor {
     public void count(URL statistics) {
@@ -939,7 +930,7 @@ public class XxxMonitor implements Monitor {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.monitor.MonitorFactory
+META-INF/dubbo/com.alibaba.dubbo.monitor.MonitorFactory
 
 ```
 xxx=com.xxx.XxxMonitorFactory
@@ -953,7 +944,7 @@ xxx=com.xxx.XxxMonitorFactory
 
 ##### 2. 扩展接口
 
-com.alibaba.dubbo.common.extension.ExtensionFactory
+`com.alibaba.dubbo.common.extension.ExtensionFactory`
 
 ##### 3. 扩展配置
 
@@ -963,12 +954,12 @@ com.alibaba.dubbo.common.extension.ExtensionFactory
 
 ##### 4. 已知扩展
 
-* com.alibaba.dubbo.common.extension.factory.SpiExtensionFactory
-* com.alibaba.dubbo.config.spring.extension.SpringExtensionFactory
+* `com.alibaba.dubbo.common.extension.factory.SpiExtensionFactory`
+* `com.alibaba.dubbo.config.spring.extension.SpringExtensionFactory`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -983,7 +974,7 @@ src
                 |-com.alibaba.dubbo.common.extension.ExtensionFactory (纯文本文件，内容为：xxx=com.xxx.XxxExtensionFactory)
 ```
 
-> XxxExtensionFactory.java
+XxxExtensionFactory.java
 
 ```java
 package com.xxx;
@@ -997,7 +988,7 @@ public class XxxExtensionFactory implements ExtensionFactory {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.common.extension.ExtensionFactory
+META-INF/dubbo/com.alibaba.dubbo.common.extension.ExtensionFactory
 
 ```
 xxx=com.xxx.XxxExtensionFactory
@@ -1007,11 +998,11 @@ xxx=com.xxx.XxxExtensionFactory
 
 ##### 1. 扩展说明
 
-将Invoker接口转换成业务接口。
+将 `Invoker` 接口转换成业务接口。
 
 ##### 2. 扩展接口
 
-com.alibaba.dubbo.rpc.ProxyFactory
+`com.alibaba.dubbo.rpc.ProxyFactory`
 
 ##### 3. 扩展配置
 
@@ -1022,12 +1013,12 @@ com.alibaba.dubbo.rpc.ProxyFactory
 
 ##### 4. 已知扩展
 
-* com.alibaba.dubbo.rpc.proxy.JdkProxyFactory
-* com.alibaba.dubbo.rpc.proxy.JavassistProxyFactory
+* `com.alibaba.dubbo.rpc.proxy.JdkProxyFactory`
+* `com.alibaba.dubbo.rpc.proxy.JavassistProxyFactory`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -1042,7 +1033,7 @@ src
                 |-com.alibaba.dubbo.rpc.ProxyFactory (纯文本文件，内容为：xxx=com.xxx.XxxProxyFactory)
 ```
 
-> XxxProxyFactory.java
+XxxProxyFactory.java
 
 ```java
 package com.xxx;
@@ -1062,7 +1053,7 @@ public class XxxProxyFactory implements ProxyFactory {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.rpc.ProxyFactory
+META-INF/dubbo/com.alibaba.dubbo.rpc.ProxyFactory
 
 ```
 xxx=com.xxx.XxxProxyFactory
@@ -1072,11 +1063,11 @@ xxx=com.xxx.XxxProxyFactory
 
 ##### 1. 扩展说明
 
-Java代码编译器，用于动态生成字节码，加速调用。
+Java 代码编译器，用于动态生成字节码，加速调用。
 
 ##### 2. 扩展接口
 
-com.alibaba.dubbo.common.compiler.Compiler
+`com.alibaba.dubbo.common.compiler.Compiler`
 
 ##### 3. 扩展配置
 
@@ -1084,12 +1075,12 @@ com.alibaba.dubbo.common.compiler.Compiler
 
 ##### 4. 已知扩展
 
-* com.alibaba.dubbo.common.compiler.support.JdkCompiler
-* com.alibaba.dubbo.common.compiler.support.JavassistCompiler
+* `com.alibaba.dubbo.common.compiler.support.JdkCompiler`
+* `com.alibaba.dubbo.common.compiler.support.JavassistCompiler`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -1104,7 +1095,7 @@ src
                 |-com.alibaba.dubbo.common.compiler.Compiler (纯文本文件，内容为：xxx=com.xxx.XxxCompiler)
 ```
 
-> XxxCompiler.java
+XxxCompiler.java
 
 ```java
 package com.xxx;
@@ -1118,7 +1109,7 @@ public class XxxCompiler implements Compiler {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.common.compiler.Compiler
+META-INF/dubbo/com.alibaba.dubbo.common.compiler.Compiler
 
 ```
 xxx=com.xxx.XxxCompiler
@@ -1132,7 +1123,7 @@ xxx=com.xxx.XxxCompiler
 
 ##### 2. 扩展接口
 
-com.alibaba.dubbo.remoting.Dispatcher
+`com.alibaba.dubbo.remoting.Dispatcher`
 
 ##### 3. 扩展配置
 
@@ -1143,15 +1134,15 @@ com.alibaba.dubbo.remoting.Dispatcher
 
 ##### 4. 已知扩展
 
-* com.alibaba.dubbo.remoting.transport.dispatcher.all.AllDispatcher
-* com.alibaba.dubbo.remoting.transport.dispatcher.direct.DirectDispatcher
-* com.alibaba.dubbo.remoting.transport.dispatcher.message.MessageOnlyDispatcher
-* com.alibaba.dubbo.remoting.transport.dispatcher.execution.ExecutionDispatcher
-* com.alibaba.dubbo.remoting.transport.dispatcher.connection.ConnectionOrderedDispatcher
+* `com.alibaba.dubbo.remoting.transport.dispatcher.all.AllDispatcher`
+* `com.alibaba.dubbo.remoting.transport.dispatcher.direct.DirectDispatcher`
+* `com.alibaba.dubbo.remoting.transport.dispatcher.message.MessageOnlyDispatcher`
+* `com.alibaba.dubbo.remoting.transport.dispatcher.execution.ExecutionDispatcher`
+* `com.alibaba.dubbo.remoting.transport.dispatcher.connection.ConnectionOrderedDispatcher`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -1166,7 +1157,7 @@ src
                 |-com.alibaba.dubbo.remoting.Dispatcher (纯文本文件，内容为：xxx=com.xxx.XxxDispatcher)
 ```
 
-> XxxDispatcher.java
+XxxDispatcher.java
 
 ```java
 package com.xxx;
@@ -1180,7 +1171,7 @@ public class XxxDispatcher implements Dispatcher {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.remoting.Dispatcher
+META-INF/dubbo/com.alibaba.dubbo.remoting.Dispatcher
 
 ```
 xxx=com.xxx.XxxDispatcher
@@ -1194,7 +1185,7 @@ xxx=com.xxx.XxxDispatcher
 
 ##### 2. 扩展接口
 
-com.alibaba.dubbo.common.threadpool.ThreadPool
+`com.alibaba.dubbo.common.threadpool.ThreadPool`
 
 ##### 3. 扩展配置
 
@@ -1205,12 +1196,12 @@ com.alibaba.dubbo.common.threadpool.ThreadPool
 
 ##### 4. 已知扩展
 
-* com.alibaba.dubbo.common.threadpool.FixedThreadPool
-* com.alibaba.dubbo.common.threadpool.CachedThreadPool
+* `com.alibaba.dubbo.common.threadpool.FixedThreadPool`
+* `com.alibaba.dubbo.common.threadpool.CachedThreadPool`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -1225,14 +1216,13 @@ src
                 |-com.alibaba.dubbo.common.threadpool.ThreadPool (纯文本文件，内容为：xxx=com.xxx.XxxThreadPool)
 ```
 
-> XxxThreadPool.java
+XxxThreadPool.java
 
 ```java
 package com.xxx;
  
 import com.alibaba.dubbo.common.threadpool.ThreadPool;
 import java.util.concurrent.Executor;
- 
  
 public class XxxThreadPool implements ThreadPool {
     public Executor getExecutor() {
@@ -1241,7 +1231,7 @@ public class XxxThreadPool implements ThreadPool {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.common.threadpool.ThreadPool
+META-INF/dubbo/com.alibaba.dubbo.common.threadpool.ThreadPool
 
 ```
 xxx=com.xxx.XxxThreadPool
@@ -1255,9 +1245,9 @@ xxx=com.xxx.XxxThreadPool
 
 ##### 2. 扩展接口
 
-* com.alibaba.dubbo.common.serialize.Serialization
-* com.alibaba.dubbo.common.serialize.ObjectInput
-* com.alibaba.dubbo.common.serialize.ObjectOutput
+* `com.alibaba.dubbo.common.serialize.Serialization`
+* `com.alibaba.dubbo.common.serialize.ObjectInput`
+* `com.alibaba.dubbo.common.serialize.ObjectOutput`
 
 ##### 3. 扩展配置
 
@@ -1268,14 +1258,14 @@ xxx=com.xxx.XxxThreadPool
 
 ##### 4. 已知扩展
 
-* com.alibaba.dubbo.common.serialize.dubbo.DubboSerialization
-* com.alibaba.dubbo.common.serialize.hessian.Hessian2Serialization
-* com.alibaba.dubbo.common.serialize.java.JavaSerialization
-* com.alibaba.dubbo.common.serialize.java.CompactedJavaSerialization
+* `com.alibaba.dubbo.common.serialize.dubbo.DubboSerialization`
+* `com.alibaba.dubbo.common.serialize.hessian.Hessian2Serialization`
+* `com.alibaba.dubbo.common.serialize.java.JavaSerialization`
+* `com.alibaba.dubbo.common.serialize.java.CompactedJavaSerialization`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -1292,7 +1282,7 @@ src
                 |-com.alibaba.dubbo.common.serialize.Serialization (纯文本文件，内容为：xxx=com.xxx.XxxSerialization)
 ```
 
-> XxxSerialization.java
+XxxSerialization.java
 
 ```java
 package com.xxx;
@@ -1312,7 +1302,7 @@ public class XxxSerialization implements Serialization {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.common.serialize.Serialization
+META-INF/dubbo/com.alibaba.dubbo.common.serialize.Serialization
 
 ```
 xxx=com.xxx.XxxSerialization
@@ -1326,9 +1316,9 @@ xxx=com.xxx.XxxSerialization
 
 ##### 2. 扩展接口
 
-* com.alibaba.dubbo.remoting.Transporter
-* com.alibaba.dubbo.remoting.Server
-* com.alibaba.dubbo.remoting.Client
+* `com.alibaba.dubbo.remoting.Transporter`
+* `com.alibaba.dubbo.remoting.Server`
+* `com.alibaba.dubbo.remoting.Client`
 
 ##### 3. 扩展配置
 
@@ -1340,13 +1330,13 @@ xxx=com.xxx.XxxSerialization
 
 ##### 4. 已知扩展
 
-* com.alibaba.dubbo.remoting.transport.transporter.netty.NettyTransporter
-* com.alibaba.dubbo.remoting.transport.transporter.mina.MinaTransporter
-* com.alibaba.dubbo.remoting.transport.transporter.grizzly.GrizzlyTransporter
+* `com.alibaba.dubbo.remoting.transport.transporter.netty.NettyTransporter`
+* `com.alibaba.dubbo.remoting.transport.transporter.mina.MinaTransporter`
+* `com.alibaba.dubbo.remoting.transport.transporter.grizzly.GrizzlyTransporter`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -1363,13 +1353,12 @@ src
                 |-com.alibaba.dubbo.remoting.Transporter (纯文本文件，内容为：xxx=com.xxx.XxxTransporter)
 ```
 
-> XxxTransporter.java
+XxxTransporter.java
 
 ```java
 package com.xxx;
  
 import com.alibaba.dubbo.remoting.Transporter;
- 
  
 public class XxxTransporter implements Transporter {
     public Server bind(URL url, ChannelHandler handler) throws RemotingException {
@@ -1381,7 +1370,7 @@ public class XxxTransporter implements Transporter {
 }
 ```
 
-> XxxServer.java
+XxxServer.java
 
 ```java
 package com.xxx;
@@ -1407,8 +1396,7 @@ public class XxxServer extends AbstractServer {
 }
 ```
 
-> XxxClient.java
-
+XxxClient.java
 
 ```java
 package com.xxx;
@@ -1434,7 +1422,7 @@ public class XxxClient extends AbstractClient {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.remoting.Transporter
+META-INF/dubbo/com.alibaba.dubbo.remoting.Transporter
 
 ```
 xxx=com.xxx.XxxTransporter
@@ -1448,9 +1436,9 @@ xxx=com.xxx.XxxTransporter
 
 ##### 2. 扩展接口
 
-* com.alibaba.dubbo.remoting.exchange.Exchanger
-* com.alibaba.dubbo.remoting.exchange.ExchangeServer
-* com.alibaba.dubbo.remoting.exchange.ExchangeClient
+* `com.alibaba.dubbo.remoting.exchange.Exchanger`
+* `com.alibaba.dubbo.remoting.exchange.ExchangeServer`
+* `com.alibaba.dubbo.remoting.exchange.ExchangeClient`
 
 ##### 3. 扩展配置
 
@@ -1461,11 +1449,11 @@ xxx=com.xxx.XxxTransporter
 
 ##### 4. 已知扩展
 
-com.alibaba.dubbo.remoting.exchange.exchanger.HeaderExchanger
+`com.alibaba.dubbo.remoting.exchange.exchanger.HeaderExchanger`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -1482,7 +1470,7 @@ src
                 |-com.alibaba.dubbo.remoting.exchange.Exchanger (纯文本文件，内容为：xxx=com.xxx.XxxExchanger)
 ```
 
-> XxxExchanger.java
+XxxExchanger.java
 
 ```java
 package com.xxx;
@@ -1500,7 +1488,7 @@ public class XxxExchanger implements Exchanger {
 }
 ```
 
-> XxxExchangeServer.java
+XxxExchangeServer.java
 
 ```java
 
@@ -1513,7 +1501,7 @@ public class XxxExchangeServer impelements ExchangeServer {
 }
 ```
 
-> XxxExchangeClient.java
+XxxExchangeClient.java
 
 ```java
 package com.xxx;
@@ -1525,7 +1513,7 @@ public class XxxExchangeClient impelments ExchangeClient {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.remoting.exchange.Exchanger
+META-INF/dubbo/com.alibaba.dubbo.remoting.exchange.Exchanger
 
 ```
 xxx=com.xxx.XxxExchanger
@@ -1539,7 +1527,7 @@ xxx=com.xxx.XxxExchanger
 
 ##### 2. 扩展接口
 
-com.alibaba.dubbo.remoting.p2p.Networker
+`com.alibaba.dubbo.remoting.p2p.Networker`
 
 ##### 3. 扩展配置
 
@@ -1550,12 +1538,12 @@ com.alibaba.dubbo.remoting.p2p.Networker
 
 ##### 4. 已知扩展
 
-* com.alibaba.dubbo.remoting.p2p.support.MulticastNetworker
-* com.alibaba.dubbo.remoting.p2p.support.FileNetworker
+* `com.alibaba.dubbo.remoting.p2p.support.MulticastNetworker`
+* `com.alibaba.dubbo.remoting.p2p.support.FileNetworker`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -1570,7 +1558,7 @@ src
                 |-com.alibaba.dubbo.remoting.p2p.Networker (纯文本文件，内容为：xxx=com.xxx.XxxNetworker)
 ```
 
-> XxxNetworker.java
+XxxNetworker.java
 
 ```java
 package com.xxx;
@@ -1584,7 +1572,7 @@ public class XxxNetworker implements Networker {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.remoting.p2p.Networker
+META-INF/dubbo/com.alibaba.dubbo.remoting.p2p.Networker
 
 ```
 xxx=com.xxx.XxxNetworker
@@ -1594,11 +1582,11 @@ xxx=com.xxx.XxxNetworker
 
 ##### 1. 扩展说明
 
-所有服务器均支持telnet访问，用于人工干预。
+所有服务器均支持 telnet 访问，用于人工干预。
 
 ##### 2. 扩展接口
 
-com.alibaba.dubbo.remoting.telnet.TelnetHandler
+`com.alibaba.dubbo.remoting.telnet.TelnetHandler`
 
 ##### 3. 扩展配置
 
@@ -1609,21 +1597,21 @@ com.alibaba.dubbo.remoting.telnet.TelnetHandler
 
 ##### 4. 已知扩展
 
-* com.alibaba.dubbo.remoting.telnet.support.ClearTelnetHandler
-* com.alibaba.dubbo.remoting.telnet.support.ExitTelnetHandler
-* com.alibaba.dubbo.remoting.telnet.support.HelpTelnetHandler
-* com.alibaba.dubbo.remoting.telnet.support.StatusTelnetHandler
-* com.alibaba.dubbo.rpc.dubbo.telnet.ListTelnetHandler
-* com.alibaba.dubbo.rpc.dubbo.telnet.ChangeTelnetHandler
-* com.alibaba.dubbo.rpc.dubbo.telnet.CurrentTelnetHandler
-* com.alibaba.dubbo.rpc.dubbo.telnet.InvokeTelnetHandler
-* com.alibaba.dubbo.rpc.dubbo.telnet.TraceTelnetHandler
-* com.alibaba.dubbo.rpc.dubbo.telnet.CountTelnetHandler
-* com.alibaba.dubbo.rpc.dubbo.telnet.PortTelnetHandler
+* `com.alibaba.dubbo.remoting.telnet.support.ClearTelnetHandler`
+* `com.alibaba.dubbo.remoting.telnet.support.ExitTelnetHandler`
+* `com.alibaba.dubbo.remoting.telnet.support.HelpTelnetHandler`
+* `com.alibaba.dubbo.remoting.telnet.support.StatusTelnetHandler`
+* `com.alibaba.dubbo.rpc.dubbo.telnet.ListTelnetHandler`
+* `com.alibaba.dubbo.rpc.dubbo.telnet.ChangeTelnetHandler`
+* `com.alibaba.dubbo.rpc.dubbo.telnet.CurrentTelnetHandler`
+* `com.alibaba.dubbo.rpc.dubbo.telnet.InvokeTelnetHandler`
+* `com.alibaba.dubbo.rpc.dubbo.telnet.TraceTelnetHandler`
+* `com.alibaba.dubbo.rpc.dubbo.telnet.CountTelnetHandler`
+* `com.alibaba.dubbo.rpc.dubbo.telnet.PortTelnetHandler`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -1638,7 +1626,7 @@ src
                 |-com.alibaba.dubbo.remoting.telnet.TelnetHandler (纯文本文件，内容为：xxx=com.xxx.XxxTelnetHandler)
 ```
 
-> XxxTelnetHandler.java
+XxxTelnetHandler.java
 
 ```java
 package com.xxx;
@@ -1654,13 +1642,13 @@ public class XxxTelnetHandler implements TelnetHandler {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.remoting.telnet.TelnetHandler
+META-INF/dubbo/com.alibaba.dubbo.remoting.telnet.TelnetHandler
 
 ```
 xxx=com.xxx.XxxTelnetHandler
 ```
 
-> 用法
+用法
 
 ```sh
 telnet 127.0.0.1 20880
@@ -1671,33 +1659,32 @@ dubbo> xxx args
 
 ##### 1. 扩展说明
 
-检查服务依赖各种资源的状态，此状态检查可同时用于telnet的status命令和hosting的status页面。
+检查服务依赖各种资源的状态，此状态检查可同时用于 telnet 的 status 命令和 hosting 的 status 页面。
 
 ##### 2. 扩展接口
 
-com.alibaba.dubbo.common.status.StatusChecker
+`com.alibaba.dubbo.common.status.StatusChecker`
 
 ##### 3. 扩展配置
 
 ```xml
-
 <dubbo:protocol status="xxx,yyy" />
 <dubbo:provider status="xxx,yyy" /> <!-- 缺省值设置，当<dubbo:protocol>没有配置status属性时，使用此配置 -->
 ```
 
 ##### 4. 已知扩展
 
-* com.alibaba.dubbo.common.status.support.MemoryStatusChecker
-* com.alibaba.dubbo.common.status.support.LoadStatusChecker
-* com.alibaba.dubbo.rpc.dubbo.status.ServerStatusChecker
-* com.alibaba.dubbo.rpc.dubbo.status.ThreadPoolStatusChecker
-* com.alibaba.dubbo.registry.directory.RegistryStatusChecker
-* com.alibaba.dubbo.rpc.config.spring.status.SpringStatusChecker
-* com.alibaba.dubbo.rpc.config.spring.status.DataSourceStatusChecker
+* `com.alibaba.dubbo.common.status.support.MemoryStatusChecker`
+* `com.alibaba.dubbo.common.status.support.LoadStatusChecker`
+* `com.alibaba.dubbo.rpc.dubbo.status.ServerStatusChecker`
+* `com.alibaba.dubbo.rpc.dubbo.status.ThreadPoolStatusChecker`
+* `com.alibaba.dubbo.registry.directory.RegistryStatusChecker`
+* `com.alibaba.dubbo.rpc.config.spring.status.SpringStatusChecker`
+* `com.alibaba.dubbo.rpc.config.spring.status.DataSourceStatusChecker`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -1712,7 +1699,7 @@ src
                 |-com.alibaba.dubbo.common.status.StatusChecker (纯文本文件，内容为：xxx=com.xxx.XxxStatusChecker)
 ```
 
-> XxxStatusChecker.java
+XxxStatusChecker.java
 
 ```java
 package com.xxx;
@@ -1726,7 +1713,7 @@ public class XxxStatusChecker implements StatusChecker {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.common.status.StatusChecker
+META-INF/dubbo/com.alibaba.dubbo.common.status.StatusChecker
 
 ```
 xxx=com.xxx.XxxStatusChecker
@@ -1740,7 +1727,7 @@ xxx=com.xxx.XxxStatusChecker
 
 ##### 2. 扩展接口
 
-com.alibaba.dubbo.container.Container
+`com.alibaba.dubbo.container.Container`
 
 ##### 3. 扩展配置
 
@@ -1750,13 +1737,13 @@ java com.alibaba.dubbo.container.Main spring jetty log4j
 
 ##### 4. 已知扩展
 
-* com.alibaba.dubbo.container.spring.SpringContainer
-* com.alibaba.dubbo.container.spring.JettyContainer
-* com.alibaba.dubbo.container.spring.Log4jContainer
+* `com.alibaba.dubbo.container.spring.SpringContainer`
+* `com.alibaba.dubbo.container.spring.JettyContainer`
+* `com.alibaba.dubbo.container.spring.Log4jContainer`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -1771,7 +1758,7 @@ src
                 |-com.alibaba.dubbo.container.Container (纯文本文件，内容为：xxx=com.xxx.XxxContainer)
 ```
 
-> XxxContainer.java
+XxxContainer.java
 
 ```java
 package com.xxx;
@@ -1789,7 +1776,7 @@ public class XxxContainer implements Container {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.container.Container
+META-INF/dubbo/com.alibaba.dubbo.container.Container
 
 ```
 xxx=com.xxx.XxxContainer
@@ -1803,7 +1790,7 @@ xxx=com.xxx.XxxContainer
 
 ##### 2. 扩展接口
 
-com.alibaba.dubbo.container.page.PageHandler
+`com.alibaba.dubbo.container.page.PageHandler`
 
 ##### 3. 扩展配置
 
@@ -1814,14 +1801,14 @@ com.alibaba.dubbo.container.page.PageHandler
 
 ##### 4. 已知扩展
 
-* com.alibaba.dubbo.container.page.pages.HomePageHandler
-* com.alibaba.dubbo.container.page.pages.StatusPageHandler
-* com.alibaba.dubbo.container.page.pages.LogPageHandler
-* com.alibaba.dubbo.container.page.pages.SystemPageHandler
+* `com.alibaba.dubbo.container.page.pages.HomePageHandler`
+* `com.alibaba.dubbo.container.page.pages.StatusPageHandler`
+* `com.alibaba.dubbo.container.page.pages.LogPageHandler`
+* `com.alibaba.dubbo.container.page.pages.SystemPageHandler`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -1836,7 +1823,7 @@ src
                 |-com.alibaba.dubbo.container.page.PageHandler (纯文本文件，内容为：xxx=com.xxx.XxxPageHandler)
 ```
 
-> XxxPageHandler.java
+XxxPageHandler.java
 
 ```java
 package com.xxx;
@@ -1850,7 +1837,7 @@ public class XxxPageHandler implements PageHandler {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.container.page.PageHandler
+META-INF/dubbo/com.alibaba.dubbo.container.page.PageHandler
 
 ```
 xxx=com.xxx.XxxPageHandler
@@ -1864,7 +1851,7 @@ xxx=com.xxx.XxxPageHandler
 
 ##### 2. 扩展接口
 
-com.alibaba.dubbo.cache.CacheFactory
+`com.alibaba.dubbo.cache.CacheFactory`
 
 ##### 3. 扩展配置
 
@@ -1876,14 +1863,14 @@ com.alibaba.dubbo.cache.CacheFactory
 
 ##### 4. 已知扩展
 
-* com.alibaba.dubbo.cache.support.lru.LruCacheFactory
-* com.alibaba.dubbo.cache.support.threadlocal.ThreadLocalCacheFactory
-* com.alibaba.dubbo.cache.support.jcache.JCacheFactory
+* `com.alibaba.dubbo.cache.support.lru.LruCacheFactory`
+* `com.alibaba.dubbo.cache.support.threadlocal.ThreadLocalCacheFactory`
+* `com.alibaba.dubbo.cache.support.jcache.JCacheFactory`
 
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -1898,7 +1885,7 @@ src
                 |-com.alibaba.dubbo.cache.CacheFactory (纯文本文件，内容为：xxx=com.xxx.XxxCacheFactory)
 ```
 
-> XxxCacheFactory.java
+XxxCacheFactory.java
 
 ```java
 package com.xxx;
@@ -1912,7 +1899,7 @@ public class XxxCacheFactory implements CacheFactory {
 }
 ```
 
-> XxxCacheFactory.java
+XxxCacheFactory.java
 
 ```java
 package com.xxx;
@@ -1932,7 +1919,7 @@ public class XxxCache implements Cache {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.cache.CacheFactory
+META-INF/dubbo/com.alibaba.dubbo.cache.CacheFactory
 
 ```
 xxx=com.xxx.XxxCacheFactory
@@ -1946,7 +1933,7 @@ xxx=com.xxx.XxxCacheFactory
 
 ##### 2. 扩展接口
 
-com.alibaba.dubbo.validation.Validation
+`com.alibaba.dubbo.validation.Validation`
 
 ##### 3. 扩展配置
 
@@ -1957,11 +1944,11 @@ com.alibaba.dubbo.validation.Validation
 
 ##### 4. 已知扩展
 
-com.alibaba.dubbo.validation.support.jvalidation.JValidation
+`com.alibaba.dubbo.validation.support.jvalidation.JValidation`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
 src
@@ -1990,7 +1977,7 @@ public class XxxValidation implements Validation {
 }
 ```
 
-> XxxValidator.java
+XxxValidator.java
 
 ```java
 package com.xxx;
@@ -2007,7 +1994,7 @@ public class XxxValidator implements Validator {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.validation.Validation
+META-INF/dubbo/com.alibaba.dubbo.validation.Validation
 
 ```
 xxx=com.xxx.XxxValidation
@@ -2021,7 +2008,7 @@ xxx=com.xxx.XxxValidation
 
 ##### 2. 扩展接口
 
-com.alibaba.dubbo.common.logger.LoggerAdapter
+`com.alibaba.dubbo.common.logger.LoggerAdapter`
 
 ##### 3. 扩展配置
 
@@ -2035,17 +2022,16 @@ com.alibaba.dubbo.common.logger.LoggerAdapter
 
 ##### 4. 已知扩展
 
-* slf4j=com.alibaba.dubbo.common.logger.slf4j.Slf4jLoggerAdapter
-* jcl=com.alibaba.dubbo.common.logger.jcl.JclLoggerAdapter
-* log4j=com.alibaba.dubbo.common.logger.log4j.Log4jLoggerAdapter
-* jdk=com.alibaba.dubbo.common.logger.jdk.JdkLoggerAdapter
+* `com.alibaba.dubbo.common.logger.slf4j.Slf4jLoggerAdapter`
+* `com.alibaba.dubbo.common.logger.jcl.JclLoggerAdapter`
+* `com.alibaba.dubbo.common.logger.log4j.Log4jLoggerAdapter`
+* `com.alibaba.dubbo.common.logger.jdk.JdkLoggerAdapter`
 
 ##### 5. 扩展示例
 
-> Maven项目结构
+Maven项目结构
 
 ```
-
 src
  |-main
     |-java
@@ -2058,7 +2044,7 @@ src
                 |-com.alibaba.dubbo.common.logger.LoggerAdapter (纯文本文件，内容为：xxx=com.xxx.XxxLoggerAdapter)
 ```
 
-> XxxLoggerAdapter.java
+XxxLoggerAdapter.java
 
 ```java
 package com.xxx;
@@ -2072,7 +2058,7 @@ public class XxxLoggerAdapter implements LoggerAdapter {
 }
 ```
 
-> XxxLogger.java
+XxxLogger.java
 
 ```java
 package com.xxx;
@@ -2090,7 +2076,7 @@ public class XxxLogger implements Logger {
 }
 ```
 
-> META-INF/dubbo/com.alibaba.dubbo.common.logger.LoggerAdapter
+META-INF/dubbo/com.alibaba.dubbo.common.logger.LoggerAdapter
 
 ```
 xxx=com.xxx.XxxLoggerAdapter
