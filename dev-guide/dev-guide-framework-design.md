@@ -95,7 +95,7 @@
 
 #### 基本原则
 
-* 采用Microkernel + Plugin模式，Microkernel只负责组将Plugin，Dubbo自身的功能也是通过扩展点实现的，也就是Dubbo的所有功能点都可被用户自定义扩展所替换。
+* 采用Microkernel + Plugin模式，Microkernel只负责组装Plugin，Dubbo自身的功能也是通过扩展点实现的，也就是Dubbo的所有功能点都可被用户自定义扩展所替换。
 * 采用URL作为配置信息的统一格式，所有扩展点都通过传递URL携带配置信息。
 
 更多设计原则参见：[框架设计原则](http://dubbo.io/Training-zh.htm#Training-zh-《框架设计原则》)
