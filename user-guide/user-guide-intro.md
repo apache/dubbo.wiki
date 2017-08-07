@@ -113,10 +113,10 @@ http://code.alibabatech.com/blog/experience_1402/service-governance-process.html
 **local.xml**:
 
 ```xml
-<bean id=“xxxService” class=“com.xxx.XxxServiceImpl” />
+<bean id="xxxService" class="com.xxx.XxxServiceImpl" />
  
-<bean id=“xxxAction” class=“com.xxx.XxxAction”>
-    <property name=“xxxService” ref=“xxxService” />
+<bean id="xxxAction" class="com.xxx.XxxAction">
+    <property name="xxxService" ref="xxxService" />
 </bean>
 ```
 
@@ -131,18 +131,17 @@ http://code.alibabatech.com/blog/experience_1402/service-governance-process.html
 **remote-provider.xml**:
 
 ```xml
-<bean id=“xxxService” class=“com.xxx.XxxServiceImpl” /> <!-- 和本地服务一样实现远程服务 -->
+<bean id="xxxService" class="com.xxx.XxxServiceImpl" /> <!-- 和本地服务一样实现远程服务 -->
  
-<dubbo:service interface=“com.xxx.XxxService” ref=“xxxService” /> <!-- 增加暴露远程服务配置 -->
+<dubbo:service interface="com.xxx.XxxService" ref="xxxService" /> <!-- 增加暴露远程服务配置 -->
 ```
 
 **remote-consumer.xml**:
 
 ```xml
-<dubbo:reference id=“xxxService” interface=“com.xxx.XxxService” /> <!-- 增加引用远程服务配置 -->
+<dubbo:reference id="xxxService" interface="com.xxx.XxxService" /> <!-- 增加引用远程服务配置 -->
  
-<bean id=“xxxAction” class=“com.xxx.XxxAction”> <!-- 和本地服务一样使用远程服务 -->
-    <property name=“xxxService” ref=“xxxService” />
+<bean id="xxxAction" class="com.xxx.XxxAction"> <!-- 和本地服务一样使用远程服务 -->
+    <property name="xxxService" ref="xxxService" />
 </bean>
 ```
-
