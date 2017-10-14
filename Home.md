@@ -16,16 +16,16 @@ Our code style is almost in line with the standard java conventions(all IDE's de
 
 We provide a template file [dubbo_codestyle_for_idea.xml](https://github.com/alibaba/dubbo/tree/master/codestyle/dubbo_codestyle_for_idea.xml) for IntelliJ idea, you can import it to you IDE. If you use Eclipse you can config manually by referencing the same file.  
 
-Make sure all new .java files to have a simple Javadoc class comment with at least an @author tag identifying you, and a @date tag identifying birth, and preferably at least a paragraph on what the class is for.
+* Make sure all new .java files to have a simple Javadoc class comment with at least an @author tag identifying you, and a @date tag identifying birth, and preferably at least a paragraph on what the class is for.
 
-Add the ASF license header comment to all new .java files (copy from existing files in the project)
+* Add the ASF license header comment to all new .java files (copy from existing files in the project)
 
-Add yourself as an @author to the .java files that you modify substantially (more than cosmetic changes).
+* Add yourself as an @author to the .java files that you modify substantially (more than cosmetic changes).
 
-Add some Javadocs and, if you change the namespace, some XSD doc elements.
+* Add some Javadocs and, if you change the namespace, some XSD doc elements.
 
-A few unit tests should be added for a new feature or an important bugfix.
+* A few unit tests should be added for a new feature or an important bugfix.
 
-If no-one else is using your branch, please rebase it against the current master (or other target branch in the main project).
+* If no-one else is using your branch, please rebase it against the current master (or other target branch in the main project).
 
-When writing a commit message please follow these conventions, if you are fixing an existing issue please add Fixes #XXX at the end of the commit message (where XXX is the issue number).
+* When writing a commit message please follow these conventions, if you are fixing an existing issue please add Fixes #XXX at the end of the commit message (where XXX is the issue number).
