@@ -10,7 +10,7 @@ Dubbo is released under the non-restrictive Apache 2.0 license, and follows a ve
 ### Sign the Contributor License Agreement
 Before we accept a non-trivial patch or pull request we will need you to sign the Contributor License Agreement. Signing the contributor’s agreement does not grant anyone commit rights to the main repository, but it does mean that we can accept your contributions, and you will get an author credit if we do. Active contributors might be asked to join the core team, and given the ability to merge pull requests.
 ### Code Conventions
-Our code style is almost in line with the standard java conventions(all IDE's default setting satisfy this), only changed the following two rules:  
+Our code style is almost in line with the standard java conventions(Popular IDE's default setting satisfy this), only changed the following two restricts:  
 1. Classes under 'com.alibaba.*' and 'com.taobao.*' package are grouped separately, and put on top of all other 'imports'.  
 2. If there are more than 120 characters in current line, start a new line.
 
