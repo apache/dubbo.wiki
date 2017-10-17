@@ -26,7 +26,6 @@ ENV JAVA_OPTS=""
 ENTRYPOINT exec java $JAVA_OPTS -jar /app.jar
 ```
 4. 从镜像创建容器并运行
-由于zookeeper基于
 ```sh
 # 由于我们使用zk注册中心，先启动zk容器
 docker run --name zkserver --restart always -d zookeeper:3.4.9
