@@ -3,11 +3,11 @@
 * dubbo.address.port --- 注册到注册中心的端口，同时也是TCP监听端口  
 不论注册哪个ip，dubbo默认始终是绑定0.0.00:port地址，其中port受具体配置影响 
 
-下面介绍sample工程本地运行流程： 
+下面介绍[dubbo-docker-sample](https://github.com/dubbo/dubbo-docker-sample)工程本地运行流程： 
  
 1. 首先，clone工程到本地 
 ```sh
-git clone xxx
+git clone git@github.com:dubbo/dubbo-docker-sample.git
 cd dubbo-docker-sample
 ```
 2. 本地maven打包  
