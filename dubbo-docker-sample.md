@@ -1,6 +1,6 @@
 为了适应云计算、容器等网络环境（如docker bridge、joined等隔离环境），dubbo提供了两个启动阶段的系统属性，用于设置对外通信的ip、port地址   
-* register.address.ip --- 注册到注册中心的ip地址  
-* register.address.port --- 注册到注册中心的端口，同时也是TCP监听端口  
+* dubbo.address.ip --- 注册到注册中心的ip地址  
+* dubbo.address.port --- 注册到注册中心的端口，同时也是TCP监听端口  
 不论注册哪个ip，dubbo默认始终是绑定0.0.00:port地址，其中port受具体配置影响 
 
 下面介绍sample工程本地运行流程： 
