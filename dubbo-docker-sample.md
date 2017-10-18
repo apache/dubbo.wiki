@@ -1,4 +1,4 @@
-为了适应云计算、容器等网络环境（如docker bridge、joined等隔离环境），dubbo提供了两个启动阶段的系统属性，用于设置对外通信的ip、port地址   
+有些部署场景需要动态指定服务注册的地址，如docker bridge网络模式下要指定注册宿主机ip已实现外网通信。dubbo提供了两个启动阶段的系统属性，用于设置对外通信的ip、port地址   
 * dubbo.address.ip --- 注册到注册中心的ip地址  
 * dubbo.address.port --- 注册到注册中心的端口，同时也是TCP监听端口  
 不论注册哪个ip，dubbo默认始终是绑定0.0.00:port地址，其中port受具体配置影响 
@@ -39,4 +39,10 @@ docker run -e "JAVA_OPTS=-Ddubbo.address.ip=30.5.97.6 -Ddubbo.address.port=20880
 > 启动后provider的注册地址为：30.5.97.6:20880，容器的监听地址为：0.0.0.0:20880  
 
 5. 测试
-从另外一个宿主机或容器执行：`telnet 30.5.97.6 20880`，测试网络是否通畅
+从另外一个宿主机或容器执行
+```sh
+telnet 30.5.97.6 20880
+ls
+invoke com.alibaba.dubbo.test.docker.DemoService.hello("world")
+```
+
