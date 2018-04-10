@@ -1,6 +1,6 @@
-Dubbo is a high-performance, java based RPC framework open-sourced by Alibaba, aimed to provider transparent RPC communication & comprehensive service management solution.
+Apache Dubbo (incubating) |ˈdʌbəʊ| is a high-performance, java based RPC framework open-sourced by Alibaba. As in many RPC systems, dubbo is based around the idea of defining a service, specifying the methods that can be called remotely with their parameters and return types. On the server side, the server implements this interface and runs a dubbo server to handle client calls. On the client side, the client has a stub that provides the same methods as the server.
 
-Note that docs in this wiki has been removed. Please visit [the documentation home](https://www.gitbook.com/@dubbo) or [the official web site](https://dubbo.apache.org) for more information.
+Please visit [the official web site](https://dubbo.apache.org) for more information.
 
 ## Release Notes
-[Release history](https://github.com/alibaba/dubbo/releases)
+[Release history](https://github.com/apache/incubator-dubbo/releases)
