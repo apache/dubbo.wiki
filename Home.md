@@ -4,7 +4,9 @@ Please visit [the official web site](https://dubbo.apache.org) for more informat
 
 ## News
 
-* [Spring Cloud Sleuth](https://github.com/spring-cloud/spring-cloud-sleuth) (a distributed tracing solution for Spring Cloud) now officially [supports](https://cloud.spring.io/spring-cloud-sleuth/single/spring-cloud-sleuth.html#_dubbo_rpc_support) Dubbo!
+* 2018-4-12 The schedule of LinuxCon + ContainerCon + CloudOpen China has been announced, and we are glad to have [Jun Liu](https://github.com/chickenlj) (Dubbo PPMC) to talk about ["Dubbo Open-Sourcing - Present and the Future"](https://www.lfasiallc.com/events/lc3-2018/program/schedule/)
+* 2018-4-11 [Ian Luo](https://github.com/beiwei30) (Dubbo PPMC) will talk about the present and future of Dubbo in [QCon Beijing](https://2018.qconbeijing.com/presentation/403)  
+* 2018-4-10 [Spring Cloud Sleuth](https://github.com/spring-cloud/spring-cloud-sleuth) (a distributed tracing solution for Spring Cloud) now officially [supports](https://cloud.spring.io/spring-cloud-sleuth/single/spring-cloud-sleuth.html#_dubbo_rpc_support) Dubbo!
 
 ## FAQ
 
