@@ -2,5 +2,9 @@ Apache Dubbo (incubating) |ˈdʌbəʊ| is a high-performance, java based RPC fra
 
 Please visit [the official web site](https://dubbo.apache.org) for more information.
 
+## News
+
+* [Spring Cloud Sleuth](https://github.com/spring-cloud/spring-cloud-sleuth) (a distributed tracing solution for Spring Cloud) now officially [supports](https://cloud.spring.io/spring-cloud-sleuth/single/spring-cloud-sleuth.html#_dubbo_rpc_support) Dubbo!
+
 ## Release Notes
 [Release history](https://github.com/apache/incubator-dubbo/releases)
