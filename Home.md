@@ -6,6 +6,10 @@ Please visit [the official web site](https://dubbo.apache.org) for more informat
 
 * [Spring Cloud Sleuth](https://github.com/spring-cloud/spring-cloud-sleuth) (a distributed tracing solution for Spring Cloud) now officially [supports](https://cloud.spring.io/spring-cloud-sleuth/single/spring-cloud-sleuth.html#_dubbo_rpc_support) Dubbo!
 
+## FAQ
+
+* Got question to ask? Check the [FAQ](https://github.com/apache/incubator-dubbo/wiki/FAQ) first!
+
 ## Guide
 
 * New Contributor Guide: fresh to Dubbo? View the new contributor [guide](https://github.com/apache/incubator-dubbo/wiki/New-contributor-guide) to quickly learn how to contribute.
