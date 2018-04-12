@@ -15,6 +15,7 @@ Please visit [the official web site](https://dubbo.apache.org) for more informat
 ## Guide
 
 * New Contributor Guide: fresh to Dubbo? View the new contributor [guide](https://github.com/apache/incubator-dubbo/wiki/New-contributor-guide) to quickly learn how to contribute.
+* Software Donation Guide: want to donate code to Dubbo? View the donation [guide](https://github.com/apache/incubator-dubbo/wiki/Software-donation-guide) here.
 
 ## Release Notes
 [Release history](https://github.com/apache/incubator-dubbo/releases)
