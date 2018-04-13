@@ -81,19 +81,19 @@ as of the date first written above.
     LICENSOR:
 
 
-    Signed By: _____________________________________   <--- Your boss sign here
+    Signed By: _____________________________________   <--- Your boss's sign here
 
-    Print Name: _____Lei Li_________________________
+    Print Name: _____Lei Li_________________________   <--- Your boss's name here
 
-    Title: ____Director_____________________________
+    Title: ____Director_____________________________   <--- Your boss's title here
 
-    Representing: ____ABC Software Co., Ltd. _______
+    Representing: ____ABC Software Co., Ltd. _______ 
 
     ________________________________________________
 
-    Contact Name: ____Lei Li________________________
+    Contact Name: ____Lei Li________________________   <--- Your boss's name here
 
-    Contact Email: ____lilei@abc.com________________
+    Contact Email: ____lilei@abc.com________________   <--- Your boss's email here
 
 Exhibit A
 
