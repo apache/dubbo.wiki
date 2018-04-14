@@ -9,7 +9,7 @@ If you are donating significant amount of code or documentation to Apache Dubbo 
 3. Fill in the blanks (see below as an example)
 4. Request your boss to sign it
 5. Scan it
-6. Send an email to secretary@apache.org, and cc private@dubbo.apache.org
+6. Send an email to secretary@apache.org
 
 #### Example:
 
