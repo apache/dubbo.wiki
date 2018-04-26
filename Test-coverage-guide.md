@@ -7,7 +7,7 @@
   * Attention to boundary condition test
   * Test code should also be designed without writing useless code.
   * When you find a `method` that is hard to write unit test, if you can be sure the `method` is "smelly code", then  refactor it with the committer.
-  * The mock framework in dubbo is: [jmockit](http://jmockit.github.io/) and [easymock](http://easymock.org/).
+  * The mock framework in dubbo is: [mockito](http://site.mockito.org/).
   * TDD（optional）：When you start a new issue, you can try to write test case at first 
 ### 3.The specified value of the test coverage
   * In the stage, the test coverage specified value of delta changed codes is ：>=60%
