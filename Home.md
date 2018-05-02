@@ -4,6 +4,7 @@ Please visit [the official web site](https://dubbo.apache.org) for more informat
 
 ## News
 
+* [2018-5-2] Ian Luo(PPMC) and Jun Liu(PPMC) will talk about "Introducing Apache Dubbo(Incubating): What is Dubbo and How it Works" at ApacheCon NA this year in Montréal! Please check out the schedule [here](https://apachecon.dukecon.org/acna/2018/#/scheduledEvent/b8db9dc580d85853f) and register [here](https://www.eventbrite.com/e/apachecon-north-america-2018-registration-43200327342).
 * [2018-4-25] The GSoC(Google Summer of Code) 2018 projects has been announced, Raghu Reddy's project "Extending Serialization protocols support for Apache Dubbo" has been [accepted](https://summerofcode.withgoogle.com/projects/#4747840161579008)! Congratulations!
 * [2018-4-22] Ian Luo has delivered a great talk at QCon Beijing 2018, where the roadmap of Dubbo has also be announced. Please enjoy the [slides](https://github.com/dubbo/awesome-dubbo/raw/master/slides/dubbo-present-and-future.pdf)!
 * [2018-4-12] The schedule of LinuxCon + ContainerCon + CloudOpen China has been announced, and we are glad to have [Jun Liu](https://github.com/chickenlj) (Dubbo PPMC) to talk about ["Dubbo Open-Sourcing - Present and the Future"](https://www.lfasiallc.com/events/lc3-2018/program/schedule/)
