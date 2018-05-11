@@ -9,7 +9,10 @@ You are required to sign the Apache ICLA under the following condition:
 * Print it out
 * Sign the printed file
 * Scan it
-* Send an email to secretary@apache.org and cc private@dubbo.apache.org, entitled with "ICLA submission", and remember to add you ICLA as attachment.
+* Send an email to secretary@apache.org and cc private@dubbo.apache.org:
+  * entitled with "ICLA submission"
+  * please also provide the link to your github account in the email body
+  * remember to add you ICLA as attachment.
 
 
 #### Explanation to the fields
