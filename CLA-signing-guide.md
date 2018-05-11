@@ -17,6 +17,7 @@ You are required to sign the Apache ICLA under the following condition:
 
 #### Explanation to the fields
 
+* Mailing address: Your company address in English is preferred.
 * preferred apache id(s): if you are invited to become committers, you have to choose one apache id, otherwise you can leave it blank.
 * notify project: Dubbo  (This means Dubbo is the project who notifies you to sign the ICLA)
 
