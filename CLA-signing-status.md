@@ -4,7 +4,7 @@ As of Apr 25th 2018, the following contributors has neither signed Apache ICLA o
 
 | contributor | commits | Lines changed | contribution |Employer|ASF ICLA signed?|Alibaba CLA signed?|Notes|
 | :--- |:---: | :--- | :--- |:--- |:--- |---- |---- |
-| [kiminotes](https://github.com/kiminotes) | 22  | 4,706 ++ <br> 4,076 -- | Too much to mention  | Alibaba | No | No | |
+| [kiminotes](https://github.com/kiminotes) | 22  | 4,706 ++ <br> 4,076 -- | Too much to mention  | Alibaba | Yes | No | |
 | [teaey](https://github.com/teaey)| 7   | 133 ++ <br> 97 -- | Too much to mention | Alibaba | Yes | No | |
 | [bearDream](https://github.com/bearDream) | 2   | 11 ++ <br> 11 -- | [Replace by Constants](https://github.com/apache/incubator-dubbo/commit/a05f72c63c282047555cb610803b2436f5003c1f) <br> [Replace string by Constants](https://github.com/apache/incubator-dubbo/commit/9deadadea3b1342345fed77c87a3d24ea026d7e6)| | No | No | Trivial Changes after Joining ASF |
 | [JoeCao](https://github.com/JoeCao) |  2  |7 ++ <br> 0 --| [解决method的配置executes参数的xsd验证错误](https://github.com/apache/incubator-dubbo/commit/935fe309267dab0b555d7308263f59fe88222434)<br>[修改Redis注册中心宕机时，应用占用cpu高](https://github.com/apache/incubator-dubbo/commit/6ebd62462cfa5980739e68c7c4790f163f16e11d) 			  | | No | No | |
