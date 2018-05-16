@@ -17,7 +17,7 @@ As of Apr 25th 2018, the following contributors has neither signed Apache ICLA o
 | [bqluan](https://github.com/bqluan) |  1   |2 ++ <br> 2 --| [Fix typo](https://github.com/apache/incubator-dubbo/commit/63cd838a387448a598380efc610f2b14e74cc3d9) | | No | No | Trivial Changes |
 | [ad201717](https://github.com/ad201717) |  1   |3 ++ <br> 3 --| [Update CountUtils.java](https://github.com/apache/incubator-dubbo/commit/227557c985b08201c58c01344af50cca22800898) | | No | No | Trivial Changes |
 | [beyondyuefei](https://github.com/beyondyuefei) |  1   |2 ++ <br> 2 --| [Update AbstractClient.java](https://github.com/apache/incubator-dubbo/commit/50c7e584e4fcc4488cd78bec736aac7fce431e04) | | No | No | Trivial Changes |
-| [wangchangbing](https://github.com/wangchangbing) |  1   |3 ++ <br> 1 --| [bugfix:DUBBO-628](https://github.com/apache/incubator-dubbo/commit/95528332b51381aaa90d6e44fad384ec3cb697b7) | JingDong | No | No | |
+| [wangchangbing](https://github.com/wangchangbing) |  1   |3 ++ <br> 1 --| [bugfix:DUBBO-628](https://github.com/apache/incubator-dubbo/commit/95528332b51381aaa90d6e44fad384ec3cb697b7) | JingDong | Yes | No | |
 | [laddcn](https://github.com/laddcn) |  1   |14 ++ <br> 10 --| [Minor improvement on test cases](https://github.com/apache/incubator-dubbo/commit/8b6f4456d5664f4e7f32b0e772befc4b12086aaa) | | No | No | Trivial Changes after Joining ASF |
 | [diecui1202](https://github.com/diecui1202) |  1   |1 ++ <br> 1 --| [Fix #1539, change log method](https://github.com/apache/incubator-dubbo/commit/d80a42cc69d16d3cb3391ba9f5ec2cc64436839f) | Alibaba | No | No | Trivial Changes after Joining ASF |
 | [gavincook](https://github.com/gavincook) |  1   | 1 ++ <br> 1 --| [comments in URL class is incorrect](https://github.com/apache/incubator-dubbo/commit/05da8040e88ef5c9a544cb9dddf4c6abee6bd61a) | | No | No | Trivial Changes after Joining ASF |
@@ -26,7 +26,7 @@ As of Apr 25th 2018, the following contributors has neither signed Apache ICLA o
 | [sonicwu](https://github.com/sonicwu) |  1   | 6 ++ <br> 1 --| [Merge pull request](https://github.com/apache/incubator-dubbo/commit/4e4dc4d5d1f75c18a6af11d7a8694b0dab020ab7) | | No | No | |
 | [yangqiju](https://github.com/yangqiju) |  1   | 1 ++ <br> 1 --| [修改默认检查服务错误的问题](https://github.com/apache/incubator-dubbo/commit/6baa3a8fa909aa7dda5ea355a132b147cec66eda) | | No | No | Trivial Changes |
 | [ghsy158](https://github.com/ghsy158) |  1   |2 ++ <br> 2 --| [修改抛出的异常信息，把memecached改为redis](https://github.com/apache/incubator-dubbo/commit/e3c0b0d17816b8bd397959243353236b1a6ac507) | | No | No | Trivial Changes |
-| [thomasleplus](https://github.com/thomasleplus) |  1   |1 ++ <br> 1 --| [Avoid ClassCastException](https://github.com/apache/incubator-dubbo/commit/58b51cd69fdf6573010f01eda0a4f2f6ad057f32) | | No | No | Trivial Changes |
+| [thomasleplus](https://github.com/thomasleplus) |  1   |1 ++ <br> 1 --| [Avoid ClassCastException](https://github.com/apache/incubator-dubbo/commit/58b51cd69fdf6573010f01eda0a4f2f6ad057f32) | | Yes | No | Trivial Changes |
 
 As of Apr 25th 2018, the following contributors has signed either Apache ICLA or Alibaba CLA:
 
