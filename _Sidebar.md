@@ -6,5 +6,6 @@
     * [[Test Coverage Guide|Test-coverage-guide]]
     * [[CLA Signing Guide|CLA-signing-guide]]
   * Committer Guide
+    * [[Committer Registration Process Guide|committer-registration-process-guide]]
   * Release Notes
   * Community
