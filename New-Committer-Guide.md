@@ -2,7 +2,7 @@
 
 ##  First: How to become a committer
 
-### Initializes the initiator of the project hatching
+### Initializer committers at the project incubator stage
 At the project incubator stage, there will be an initialize committers list in the proposal of the incubator project. Confirm that you are one of the initialize committers. After the vote is passed in the Apache incubator community, the committer can start preparing his account. You can see [incubator wiki](https://wiki.apache.org/incubator/).
 
 ### The active contributor is elected as a committer
