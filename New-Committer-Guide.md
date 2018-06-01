@@ -48,7 +48,7 @@ According to the prompt, the OAuth protocol of Github account is authorized to l
 
 According to [authorized GitHub 2FA wiki](https://help.github.com/articles/configuring-two-factor-authentication-via-a-totp-mobile-app/) operation:
 
-* 1) install Google identity checker on mobile phone app
+* 1) install "Google Authenticator" app to your mobile phone
 * 2), Following the [authorized GitHub 2FA wiki](https://help.github.com/articles/configuring-two-factor-authentication-via-a-totp-mobile-app/),  you can operation step by step .
 
 In the [two-factors authorization authentication (2. Scan this barcode with your app.)](https://github.com/settings/two_factor_authentication/verify) page, it is not recommended to select a two-dimensional code with a mobile phone, because some of the mobile phones will not be able to scan it.
