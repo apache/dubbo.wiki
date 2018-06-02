@@ -82,7 +82,7 @@ If not discussed in the community (mailing list), just as it did not happen
 
 ### A small benefit
 
-Jetbrains company gives Apache committers a small benefit, which is free to use IDEA's full series products. The specific address is: https://www.jetbrains.com/shop/eform/apache? Product=ALL
+Jetbrains company gives Apache committers a small benefit, which is free to use IDEA's full series products. The specific address is: https://www.jetbrains.com/shop/eform/apache?Product=ALL
 
 ### Reference wiki
 https://www.apache.org/dev/new-committers-guide.html
