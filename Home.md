@@ -4,6 +4,7 @@ Please visit [the official web site](https://dubbo.apache.org) for more informat
 
 ## News
 
+* [2018-6-21] Announcing Dubbo Shanghai meetup, details can be found [here](https://github.com/apache/incubator-dubbo/wiki/20180623-Shanghai-Meetup)
 * [2018-5-12] The first Dubbo meetup has successfully been held in Beijing, over 400+ people were present. What a great event! Please enjoy the slides of the topics:
   * Ian Luo: Dubbo's present and future (Chinese) [slides](https://github.com/dubbo/awesome-dubbo/raw/master/slides/meetup/201805%40Beijing/dubbo-present-and-future.pdf)
   * Jun Liu: Introduction to the 4th Aliware Performance Challenge (Chinese) [slides](https://github.com/dubbo/awesome-dubbo/raw/master/slides/meetup/201805%40Beijing/introduction-to-4th-aliware-performance-challenge.pdf)
