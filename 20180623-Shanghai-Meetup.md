@@ -4,9 +4,9 @@
 
 ## Venue
 
-International Roadshow Hall, 1st floor, No. 800 Naxian Road
+* International Roadshow Hall, 1st floor, No. 800 Naxian Road
 Zhangjiang International Innovation Harbor, Pudong Xinqu District, Shanghai
-浦东新区纳贤路800号张江国际创新港 一楼（国际路演厅）
+* 浦东新区纳贤路800号张江国际创新港 一楼（国际路演厅）
 
 ## Schedule
 
