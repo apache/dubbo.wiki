@@ -4,6 +4,9 @@ Please visit [the official web site](https://dubbo.apache.org) for more informat
 
 ## News
 
+
+* [2018-7-2] Dubbo Shanghai meetup slides has been uploaded, check the slides [here](https://github.com/apache/incubator-dubbo/wiki/20180623-Shanghai-Meetup).
+* [2018-6-25] Jun Liu has delivered a talk on LC3 China, check out the slides [here](https://github.com/dubbo/awesome-dubbo/blob/master/slides/lc32018/Apache-Dubbo-(Incubating)-Open-Source-Present-and-Future.pdf).
 * [2018-6-22] The official Twitter account has been created, follow us on Twitter! [@ApacheDubbo](https://twitter.com/ApacheDubbo)
 * [2018-6-21] Announcing Dubbo Shanghai meetup, details can be found [here](https://github.com/apache/incubator-dubbo/wiki/20180623-Shanghai-Meetup)
 * [2018-5-12] The first Dubbo meetup has successfully been held in Beijing, over 400+ people were present. What a great event! Please enjoy the slides of the topics:
