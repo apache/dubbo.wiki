@@ -18,6 +18,10 @@ Zhangjiang International Innovation Harbor, Pudong Xinqu District, Shanghai
 Configuration Center Open Source Initiative (Guo Ping)
 * 16:30-17:15 Internet financial with dubbo (Zhiwei Pan)
 
+## Event recap
+
+Click [here](https://mp.weixin.qq.com/s/G_kpobojBOvYACFNsLXeuQ)
+
 ## Detailed Description
 
 ### Topic:
