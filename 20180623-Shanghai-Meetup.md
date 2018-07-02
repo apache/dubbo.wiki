@@ -23,6 +23,9 @@ Configuration Center Open Source Initiative (Guo Ping)
 ### Topic:
 Apache Dubbo(incubating) Open Source Status and Roadmap
 
+* [Slides](https://github.com/dubbo/awesome-dubbo/blob/master/slides/meetup/201806%40Shanghai/dubbo-status-and-roadmap.pdf) (Chinese)
+* [Article](https://yq.aliyun.com/articles/604030)  (Chinese)
+
 ### Abstract:
 Dubbo is a distributed RPC framework developed by Alibaba, which
 has been favored by developers since it was opened in 2012 and has been
@@ -37,6 +40,9 @@ of Dubbo, MicroServices framework.
 
 ### Topic:
 Thoughts of Dubbo Cloud Native
+
+* [Slides](https://github.com/dubbo/awesome-dubbo/blob/master/slides/meetup/201806%40Shanghai/dubbo-cloud-native-practices-and-thoughts.pdf) (Chinese)
+* [Article](https://yq.aliyun.com/articles/604037)  (Chinese)
 
 ### Abstract:
 Discuss about Dubbo Cloud Native that includes introduction to Dubbo
@@ -53,6 +59,9 @@ infrastructure build and technical integration.
 Nacos - Contribute to Dubbo Ecology, Alibaba Service Registry and
 Configuration Center Open Source Initiative
 
+* [Slides](https://github.com/dubbo/awesome-dubbo/blob/master/slides/meetup/201806%40Shanghai/nacos-open-source-initiative.pdf) (Chinese)
+* [Article](https://yq.aliyun.com/articles/604028)  (Chinese)
+
 ### Abstract:
 Shares the new challenges faced by the service registration center and
 service configuration management in the modern application service-centric
@@ -68,6 +77,9 @@ component market).
 
 ### Topic:
 Internet financial with dubbo
+
+* [Slides](https://github.com/dubbo/awesome-dubbo/blob/master/slides/meetup/201806%40Shanghai/dubbo-practices-on-internet-finance-industries.pdf) (Chinese)
+* [Article](https://yq.aliyun.com/articles/604043)  (Chinese)
 
 ### Abstract:
 How to use Dubbo to split and manage services during the rapid
