@@ -5,6 +5,7 @@
     * [[Software Donation Guide|Software-donation-guide]]
     * [[Test Coverage Guide|Test-coverage-guide]]
     * [[CLA Signing Guide|CLA-signing-guide]]
+    * [[Mailing list subscription guide|Mailing-list-subscription-guide]]
   * Committer Guide
     * [[New Committer Guide|New-Committer-Guide]]
   * Release Notes
