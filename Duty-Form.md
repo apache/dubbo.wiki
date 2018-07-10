@@ -8,5 +8,6 @@
 | Zonghaishang | 8.6 - 8.12                    |
 | htynkn       | 8.13 - 8.19                   |
 
+Responsibilities of committers on duty: response to community activities, classify issues and assign a person in charge if necessary.
 
 Mercy in charge of annotation and boot-starter related issues.
