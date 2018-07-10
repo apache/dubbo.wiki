@@ -7,4 +7,6 @@
 | Lovepoem     | 7.30 - 8.5                    |
 | Zonghaishang | 8.6 - 8.12                    |
 | htynkn       | 8.13 - 8.19                   |
-| Mercy        | 负责annotation和starter issue |
+
+
+Mercy in charge of annotation and boot-starter
