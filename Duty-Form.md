@@ -9,4 +9,4 @@
 | htynkn       | 8.13 - 8.19                   |
 
 
-Mercy in charge of annotation and boot-starter
+Mercy in charge of annotation and boot-starter related issues.
