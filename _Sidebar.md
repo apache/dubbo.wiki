@@ -8,5 +8,6 @@
     * [[Mailing list subscription guide|Mailing-list-subscription-guide]]
   * Committer Guide
     * [[New Committer Guide|New-Committer-Guide]]
+    * [[Label an Issue|Label-an-Issue]]
   * Release Notes
   * Community
