@@ -7,6 +7,7 @@
 | Lovepoem     | 7.30 - 8.5                    |
 | Zonghaishang | 8.6 - 8.12                    |
 | htynkn       | 8.13 - 8.19                   |
+| Mercy        | Always                   |
 
 Responsibilities of committers on duty: response to community activities, classify issues and assign a person in charge for each issue if necessary.
 
