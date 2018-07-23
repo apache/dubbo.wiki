@@ -6,6 +6,7 @@
     * [[Test Coverage Guide|Test-coverage-guide]]
     * [[CLA Signing Guide|CLA-signing-guide]]
     * [[Mailing list subscription guide|Mailing-list-subscription-guide]]
+    * [[Extension guide|Dubbo-extension-guide]]
   * Committer Guide
     * [[New Committer Guide|New-Committer-Guide]]
     * [[Label an Issue|Label-an-Issue]]
