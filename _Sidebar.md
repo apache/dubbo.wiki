@@ -10,6 +10,5 @@
   * Committer Guide
     * [[New Committer Guide|New-Committer-Guide]]
     * [[Label an Issue|Label-an-Issue]]
-    * [[Duty Form|Duty-Form]]
   * Release Notes
   * Community
