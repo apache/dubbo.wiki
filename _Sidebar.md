@@ -10,5 +10,6 @@
   * Committer Guide
     * [[New Committer Guide|New-Committer-Guide]]
     * [[Label an Issue|Label-an-Issue]]
+    * [[Website Guide|website-guide]]
   * Release Notes
   * Community
