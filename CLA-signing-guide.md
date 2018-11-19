@@ -1,1 +1,1 @@
-CLA signing guide has been migrated to http://dubbo.apache.org/en-us/docs/developers/contributor-guide/mailing-list-subscription-guide_dev.html
+CLA signing guide has been migrated to http://dubbo.apache.org/en-us/docs/developers/contributor-guide/cla-signing-guide_dev.html
