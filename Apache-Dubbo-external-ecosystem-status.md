@@ -1,6 +1,3 @@
-Apache Dubbo external ecosystem status
-===
-
 The following table summarized the current status of Apache Dubbo external ecosystem, which has been listed under [here](https://github.com/dubbo). (As of March 18th, 2019)
 
 | name                               | maintainer                             | ASF committer? | Status                      |
@@ -31,9 +28,6 @@ The following table summarized the current status of Apache Dubbo external ecosy
 | dubbo-logo                         | Huxing Zhang                           | Yes            | Pending to transfer         |
 | jmeter-plugins-dubbo               | @ningyu1                               | No             | Rename to jmerter-plugins-for-apache-dubbo?          |
 | Intellij-idea-pluggin              | @gejun123456                           | No             | No further action           |
-| hessian-lite                       | Apache Dubbo PPMC                      |                | No further action           |
-| metrics                            | Minxuan Zhuang / Huxing Zhang          |                | No further action           |
-| awesome-dubbo                      |                                        |                | Pending to transfer         |
-| awesome-dubbo                      |                                        |                | Pending to transfer         |
-
+| hessian-lite                       | Apache Dubbo PPMC                      |  Yes              | No further action           |
+| metrics                            | Minxuan Zhuang / Huxing Zhang          |  Yes              | No further action           |
 
