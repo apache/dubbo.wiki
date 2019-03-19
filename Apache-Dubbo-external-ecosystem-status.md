@@ -21,7 +21,7 @@ The following table summarized the current status of Apache Dubbo external ecosy
 | dubbo-go                           | @AlexStocks                            | No             |                                                             |            |
 | dubbo-sentinel-support             | @sczyh30                               | No             | a) rename to sentinel-support<br/>b) move to sentinel-group |            |
 | dubbo-kubernetes                   | Jeff Lv                                | Yes            | transfer to ASF                                             |            |
-| dubbo-integration                  | Kimm King                              | Yes            | remove                                                      |            |
+| dubbo-integration                  | Kimm King                              | Yes            | remove                                                      |  Done          |
 | initializr                         | Zhixuan Chen                           | No             |                                                             |            |
 | dubbo-spring-boot-demo             | Jun Liu                                | Yes            | remove                                                      |            |
 | dubbo-benchmark                    | Ian Luo                                | Yes            | a) transfer to ASF<br>b) rename to benchmark                |            |
