@@ -2,11 +2,11 @@ The following table summarized the current status of Apache Dubbo external ecosy
 
 * Number of projects in total: 30
 * Number of projects finished: 13
-* Number of projects still need to be transfer: 17
-* Number of projects will transfer/merge to ASF: 23
-* Number of projects will transfer to other group: 4
-* Number of projects will be deleted: 2
-* Number of projects without ETA of transfer: 1 
+* Number of projects need to be transferred: 17
+* Number of projects will be transferred to ASF: 14 (no later than Jun 30.)
+* Number of projects will be transferred to other group: 1
+* Number of projects will be deleted: 1
+* Number of projects pending: 1 
 
 
 | name                                          | maintainer                              | ASF committer? | Action                     | ETA      | Status                                                       |
