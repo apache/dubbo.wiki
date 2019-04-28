@@ -1,8 +1,8 @@
 The following table summarized the current status of Apache Dubbo external ecosystem, which has been listed under [here](https://github.com/dubbo).
 
 * Number of projects in total: 30
-* Number of projects finished: 11
-* Number of projects still need to be transfer: 19
+* Number of projects finished: 13
+* Number of projects still need to be transfer: 17
 * Number of projects will transfer/merge to ASF: 23
 * Number of projects will transfer to other group: 4
 * Number of projects will be deleted: 2
@@ -24,8 +24,8 @@ The following table summarized the current status of Apache Dubbo external ecosy
 | php-framework-for-apache-dubbo                           | [robinkang](robinkang@lexinfintech.com) | No             | transfer to ASF            | May 17   | SGA signed                                                   |
 |  js-for-apache-dubbo                                     | @hufeng                                 | No             | transfer to ASF            | May 10   | Ongoing                                                      |
 | py-client-for-apache-dubbo                               | @JoeCao                                 | No             | transfer to qianmiopen     | May 24   | Ongoing                                                      |
-| egg-dubbo-rpc                                 | @gxcsoccer                              | No             | transfer to eggjs          | May 10   | Ongoing                                                      |
-| dubbo-remoting-js                             | @gxcsoccer                              | No             | transfer to eggjs          | May 10   | Ongoing                                                      |
+| egg-dubbo-rpc                                 | @gxcsoccer                              | No             | transfer to eggjs          | May 10   | Done                                                      |
+| dubbo-remoting-js                             | @gxcsoccer                              | No             | transfer to eggjs          | May 10   | Done                                                      |
 | dotnet-for-apache-dubbo                                  | Kimm King                               | Yes            | transfer to ASF            | May 31   | Ongoing                                                      |
 | go-for-apache-dubbo                                      | @AlexStocks                             | No             | transfer to ASF            | June  30 | Ongoing                                                      |
 | dubbo-sentinel-support                        | @sczyh30                                | No             | transfer to ASF            | May 10   | SGA/ICLA signed                                              |
