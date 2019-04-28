@@ -1,5 +1,14 @@
 The following table summarized the current status of Apache Dubbo external ecosystem, which has been listed under [here](https://github.com/dubbo).
 
+* Number of projects in total: 30
+* Number of projects finished: 11
+* Number of projects still need to be transfer: 19
+* Number of projects will transfer/merge to ASF: 23
+* Number of projects will transfer to other group: 4
+* Number of projects will be deleted: 2
+* Number of projects without ETA of transfer: 1 
+
+
 | name                                          | maintainer                              | ASF committer? | Action                     | ETA      | Status                                                       |
 | --------------------------------------------- | --------------------------------------- | -------------- | -------------------------- | -------- | ------------------------------------------------------------ |
 | dubbo-registry-etcd                           | Zonghai Shang                           | Yes            | merge into incubator-dubbo | -        | Done                                                         |
