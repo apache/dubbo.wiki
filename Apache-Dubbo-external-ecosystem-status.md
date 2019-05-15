@@ -1,8 +1,8 @@
 The following table summarized the current status of Apache Dubbo external ecosystem, which has been listed under [here](https://github.com/dubbo).
 
 * Number of projects in total: 30
-* Number of projects finished: 13
-* Number of projects need to be transferred: 17
+* Number of projects finished: 17
+* Number of projects need to be transferred: 13
 * Number of projects will be transferred to ASF: 14 (no later than Jun 30.)
 * Number of projects will be transferred to other group: 1
 * Number of projects will be deleted: 1
@@ -20,7 +20,7 @@ The following table summarized the current status of Apache Dubbo external ecosy
 | rpc-native-thrift-for-apache-dubbo            | Xin Wang                                | Yes            | merge into incubator-dubbo | May 15   | Done                                                      |
 | serialization-native-hessian-for-apache-dubbo | Ian Luo                                 | Yes            | merge into incubator-dubbo | May 15   | Done                                                      |
 | jms-for-apache-dubbo                                 | Kimm King                               | Yes            | merge into incubator-dubbo | May 31   | Ongoing                                                      |
-| rpc-xmlrpc-for-apache-dubbo                              | Kimm King                               | Yes            | merge into incubator-dubbo | May 10   | [Ongoing](https://github.com/apache/incubator-dubbo/pull/3775) |
+| rpc-xmlrpc-for-apache-dubbo                              | Kimm King                               | Yes            | merge into incubator-dubbo | May 10   | Done |
 | php-framework-for-apache-dubbo                           | [robinkang](robinkang@lexinfintech.com) | No             | transfer to ASF            | May 17   | SGA signed                                                   |
 |  js-for-apache-dubbo                                     | @hufeng                                 | No             | transfer to ASF            | May 10   | Ongoing                                                      |
 | py-client-for-apache-dubbo                               | @JoeCao                                 | No             | transfer to qianmiopen     | May 24   | Ongoing                                                      |
