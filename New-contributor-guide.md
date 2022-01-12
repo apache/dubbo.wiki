@@ -1,1 +1,1 @@
- New contributor guide has been migrated to http://dubbo.apache.org/en-us/docs/developers/contributor-guide/new-contributor-guide_dev.html
+ New contributor guide has been migrated to https://dubbo.apache.org/en/docs/contribution-guidelines/
