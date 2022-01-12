@@ -1,3 +1,3 @@
-FAQ has been migrated to: http://dubbo.apache.org/en-us/docs/developers/user-guide/faq_dev.html
+FAQ has been migrated to: https://dubbo.apache.org/en/docs/faq/
 
-Pull request welcome!
+Pull requests are welcome!
