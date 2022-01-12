@@ -1,1 +1,1 @@
-Website Guide has been migrated to http://dubbo.apache.org/en-us/docs/developers/committer-guide/website-guide_dev.html
+Website Guide has been migrated to https://dubbo.apache.org/en/docs/contribution-guidelines/committer/website-guide_dev/
