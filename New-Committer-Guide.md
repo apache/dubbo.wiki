@@ -1,1 +1,1 @@
-New Committer Guide has bean migrated to http://dubbo.apache.org/en-us/docs/developers/committer-guide/new-committer-guide_dev.html
+New Committer Guide has bean migrated to https://dubbo.apache.org/docs/contribution-guidelines/committer/new-committer-guide_dev/
