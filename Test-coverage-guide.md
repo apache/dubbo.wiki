@@ -1,1 +1,1 @@
-Test coverage guide has bean migrated http://dubbo.apache.org/en-us/docs/developers/contributor-guide/test-coverage-guide_dev.html
+Test coverage guide has been migrated https://dubbo.apache.org/en/docs/contribution-guidelines/contributor/test-coverage-guide_dev/
