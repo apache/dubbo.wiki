@@ -1,1 +1,1 @@
-Dubbo extension guide has been migrated to http://dubbo.apache.org/en-us/docs/developers/contributor-guide/dubbo-extension-guide_dev.html
+Dubbo extension guide has been migrated to https://dubbo.apache.org/en/docs/contribution-guidelines/contributor/dubbo-extension-guide_dev/
