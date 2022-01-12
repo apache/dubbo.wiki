@@ -1,1 +1,1 @@
-Software donation guide has been migrated to http://dubbo.apache.org/en-us/docs/developers/contributor-guide/software-donation-guide_dev.html
+Software donation guide has been migrated to https://dubbo.apache.org/en/docs/contribution-guidelines/contributor/software-donation-guide_dev/
