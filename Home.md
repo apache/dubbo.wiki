@@ -24,7 +24,7 @@ Please visit [the official web site](https://dubbo.apache.org) for more informat
 ## Slides
 
 * [Dubbo present and future](https://github.com/dubbo/awesome-dubbo/blob/master/slides/lc32018/Apache-Dubbo-(Incubating)-Open-Source-Present-and-Future.pdf) at LC3 China (English).
-* [Dubbo present and future](https://github.com/dubbo/awesome-dubbo/raw/master/slides/dubbo-present-and-future.pdf) at QCon Beijing 2018 (Chinese).
+* [Dubbo present and future](https://github.com/thubbo/awesome-dubbo/blob/master/slides/qcon2018/dubbo-present-and-future.pdf) at QCon Beijing 2018 (Chinese).
 
 ## FAQ
 
